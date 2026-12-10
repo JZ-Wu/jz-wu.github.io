@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtiLogic · Interactive asset</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6fb0'/%3E%3Cpath d='M9 23 16 8l7 15h-4l-3-7-3 7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="viewer.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../">ArtiLogic</a>
+    <span class="sep">/</span>
+    <select id="asset-picker" aria-label="Choose an asset"></select>
+    <span class="hint" id="hint">Drag to orbit · scroll to zoom · click a part to operate it · Shift-click keeps a button pressed</span>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <canvas id="canvas"></canvas>
+      <div class="tooltip" id="tooltip" hidden></div>
+      <div class="popup" id="popup" hidden></div>
+      <div class="outputs" id="outputs" hidden>
+        <button class="out-head" id="out-head" type="button" aria-label="Show or hide the displays and lights"><span id="out-title">Displays &amp; lights</span><span class="out-caret">▾</span></button>
+        <div class="out-body" id="out-body"></div>
+      </div>
+      <div class="toast-stack" id="toasts"></div>
+      <div class="loading" id="loading">Loading asset…</div>
+      <div class="stage-bar">
+        <button id="btn-reset" type="button">Reset device</button>
+        <button id="btn-view" type="button">Reset view</button>
+        <label class="speed"><span class="speed-word">Time</span>
+          <select id="speed" aria-label="Time speed">
+            <option value="1">1×</option>
+            <option value="5">5×</option>
+            <option value="30">30×</option>
+          </select>
+        </label>
+        <span class="clock" id="sim-clock">t = 0.0 s</span>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <div class="card intro">
+        <div class="kicker" id="asset-type"></div>
+        <h1 id="asset-name">—</h1>
+        <p id="asset-blurb"></p>
+        <p class="touch-hint">Drag to orbit · pinch to zoom · tap a part to operate it.</p>
+      </div>
+
+      <div class="card tour" id="tour-card" hidden>
+        <div class="card-head">
+          <h2>Guided tour</h2>
+          <span class="step-count" id="tour-count"></span>
+          <button type="button" id="tour-play" class="play">Play tour</button>
+        </div>
+        <h3 id="tour-title"></h3>
+        <p id="tour-text"></p>
+        <div class="tour-meta" id="tour-manual"></div>
+        <div class="tour-actions">
+          <button type="button" id="tour-show">Where is it?</button>
+          <span class="tour-status" id="tour-status"></span>
+          <button type="button" id="tour-prev" class="ghost">Back</button>
+          <button type="button" id="tour-next">Next</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>What happened, and why</h2><span class="muted">latest first</span></div>
+        <ol class="log" id="log"></ol>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Controls</h2><span class="muted">also clickable in 3D</span></div>
+        <div class="controls" id="controls"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Device state</h2><span class="muted">from the control program</span></div>
+        <div class="state" id="state"></div>
+        <div class="chips" id="timers"></div>
+      </div>
+
+      <details class="card world" id="world" hidden>
+        <summary><span class="card-head"><h2>Simulator settings</h2><span class="muted">not device operations</span></span></summary>
+        <p class="world-note">What this simulation does not model (mains power, water, food, time of day) enters the program as fixed settings. They are not part of operating the device.</p>
+        <div class="env" id="env"></div>
+      </details>
+    </aside>
+  </main>
+
+  <div class="fatal" id="fatal" hidden></div>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

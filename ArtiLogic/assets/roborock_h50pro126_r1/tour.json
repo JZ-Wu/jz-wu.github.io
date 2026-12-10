@@ -1,0 +1,187 @@
+{
+  "title": "Release latches, powered brush, charging dock",
+  "steps": [
+    {
+      "title": "Try to pull the floor head off",
+      "text": "The vacuum starts parked in its powered dock, charging: the screen shows 95% and a blinking battery symbol. Pull the floor head without pressing its release button: it stays on, because a latch holds it on the wand. The page names the lock and what frees it.",
+      "manual": "p. 8, B1; p. 11, C8",
+      "target": {
+        "accessory": "floor_head_body"
+      },
+      "do": [
+        {
+          "wait": 1.0
+        },
+        {
+          "take": "floor_head_body"
+        },
+        {
+          "wait": 1.0
+        }
+      ]
+    },
+    {
+      "title": "Press the release and pull",
+      "text": "Keep the floor head's release button pressed and pull: the latch opens and the head comes off the wand.",
+      "manual": "p. 8, B1; p. 11, C8",
+      "target": {
+        "control": "floor_release_key"
+      },
+      "done": {
+        "floor_head_at_wand_socket": "apart"
+      },
+      "do": [
+        {
+          "latch": "floor_release_key"
+        },
+        {
+          "take": "floor_head_body"
+        },
+        {
+          "latch": "floor_release_key"
+        }
+      ]
+    },
+    {
+      "title": "Swap the wand for the bed head",
+      "text": "The wand comes off the handheld the same way: hold its release button and pull. The same socket takes the bed head, a small powered brush: push it on and its latch locks it in place.",
+      "manual": "p. 8, B1; p. 11, C8",
+      "target": {
+        "accessory": "bed_head_body"
+      },
+      "done": {
+        "wand_at_handheld_socket": "apart",
+        "bed_head_at_handheld_socket": "joined"
+      },
+      "do": [
+        {
+          "latch": "wand_release_key"
+        },
+        {
+          "take": "wand_body"
+        },
+        {
+          "latch": "wand_release_key"
+        },
+        {
+          "put": "bed_head_body"
+        },
+        {
+          "wait": 1.0
+        }
+      ]
+    },
+    {
+      "title": "Lift the vacuum off its dock",
+      "text": "Lift the handheld out of the dock, bed head and all. Charging stops, and the screen and battery lights go dark.",
+      "manual": "p. 10, C7 step 2; p. 9, C1-C2",
+      "target": {
+        "accessory": "handheld_body"
+      },
+      "done": {
+        "handheld_at_handheld_dock": "apart",
+        "charging_state": "not_charging"
+      },
+      "do": [
+        {
+          "take": "handheld_body"
+        }
+      ]
+    },
+    {
+      "title": "Press Power",
+      "text": "Power starts the motor, always at the middle level: the screen shows 95% and II, and all three battery lights come on (charge above 67%). The bed head's roller starts turning, because the head sits on the running handheld.",
+      "manual": "p. 10, C3; p. 9, C1-C2",
+      "target": {
+        "control": "power_key"
+      },
+      "done": {
+        "vacuum_state": "running",
+        "bed_roller_state": "rotating"
+      },
+      "do": [
+        {
+          "press": "power_key"
+        }
+      ]
+    },
+    {
+      "title": "Change the suction level",
+      "text": "Each press of Speed moves to the next level, shown on the screen: III (maximum), then I (endurance). A third press returns to II (strong).",
+      "manual": "p. 7, A10; p. 9, C2",
+      "target": {
+        "control": "speed_key"
+      },
+      "done": {
+        "selected_speed": "endurance"
+      },
+      "do": [
+        {
+          "press": "speed_key"
+        },
+        {
+          "wait": 1.0
+        },
+        {
+          "press": "speed_key"
+        }
+      ]
+    },
+    {
+      "title": "Pull the bed head off while it runs",
+      "text": "Hold the bed head's release button and pull the head off: its roller stops at once, while the vacuum keeps running. Push the head back on and the roller starts again, because its motor gets power only through the socket.",
+      "manual": "p. 8, B1; p. 10, C3",
+      "target": {
+        "control": "bed_release_key"
+      },
+      "done": {
+        "bed_head_at_handheld_socket": "apart",
+        "bed_roller_state": "stopped",
+        "vacuum_state": "running"
+      },
+      "do": [
+        {
+          "latch": "bed_release_key"
+        },
+        {
+          "take": "bed_head_body"
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "latch": "bed_release_key"
+        },
+        {
+          "wait": 1.0
+        },
+        {
+          "put": "bed_head_body"
+        },
+        {
+          "wait": 1.0
+        }
+      ]
+    },
+    {
+      "title": "Put it back in the dock",
+      "text": "Set the handheld back in the dock: it clicks in and starts charging. Charging switches the motor off, so the roller stops and the blinking battery symbol returns. The dock also empties the dust bin by itself: its light blinks once, then stays on.",
+      "manual": "p. 10, C7 step 2; p. 9, C1-C2",
+      "target": {
+        "accessory": "handheld_body"
+      },
+      "done": {
+        "handheld_at_handheld_dock": "joined",
+        "charging_state": "charging",
+        "vacuum_state": "stopped",
+        "bed_roller_state": "stopped",
+        "collection_state": "collecting"
+      },
+      "do": [
+        {
+          "put": "handheld_body"
+        }
+      ]
+    }
+  ]
+}

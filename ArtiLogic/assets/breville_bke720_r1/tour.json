@@ -1,0 +1,83 @@
+{
+  "title": "Heats only on its base; keys, keep warm, soft lid",
+  "steps": [
+    {
+      "title": "START on the base: the ring turns red",
+      "text": "The base wakes up with 212 °F chosen: the 212 °F light and the START/CANCEL ring glow white. Press START/CANCEL with the kettle on its base: the ring turns red and the heater switches on, aiming for 212 °F.",
+      "manual": "p. 12, steps 2 and 4",
+      "target": {"control": "start_cancel"},
+      "done": {"operating_mode": "heating", "heater_state": "active"},
+      "do": [
+        {"press": "start_cancel"},
+        {"wait": 2.0}
+      ]
+    },
+    {
+      "title": "Lift it off: heating stops",
+      "text": "Lift the kettle off its power base while it heats. The heater may run only while the kettle sits on the base, so the program cancels the cycle at once: the heater switches off and the red ring and the 212 °F light go out.",
+      "manual": "p. 9, part I; p. 13, step 6",
+      "target": {"accessory": "kettle_body"},
+      "done": {"kettle_at_power_seat": "apart", "operating_mode": "standby", "heater_state": "inactive"},
+      "do": [
+        {"take": "kettle_body"},
+        {"wait": 0.8},
+        {"look": {"control": "start_cancel"}},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Off the base, START is refused",
+      "text": "With the kettle lifted, press START/CANCEL: nothing happens, and the log names the missing condition, the kettle on its base. Set the kettle back: it stays off, because only a new press of START/CANCEL starts heating.",
+      "manual": "p. 9, part I; p. 12, first use",
+      "target": {"control": "start_cancel"},
+      "done": {"kettle_at_power_seat": "joined", "operating_mode": "standby"},
+      "do": [
+        {"press": "start_cancel"},
+        {"wait": 1.0},
+        {"put": "kettle_body"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Choose 175 °F and keep warm, then START",
+      "text": "Press the 175 °F (green tea) key: its light and the START/CANCEL ring light up white. Press KEEP WARM: its ring turns red, booking 20 minutes of keep-warm once the water reaches 175 °F. Press START/CANCEL: the ring turns red and heating starts, in the order the manual gives.",
+      "manual": "p. 12, step 3; p. 10, Keep Warm function",
+      "target": {"control": "temperature_175"},
+      "done": {"selected_key": "t175", "warm_selection": "enabled", "operating_mode": "heating"},
+      "do": [
+        {"press": "temperature_175"},
+        {"wait": 0.8},
+        {"press": "keep_warm"},
+        {"wait": 0.8},
+        {"press": "start_cancel"},
+        {"wait": 1.2}
+      ]
+    },
+    {
+      "title": "START/CANCEL again cancels",
+      "text": "Press START/CANCEL while it heats: the cycle is cancelled and the heater switches off. Cancelling also drops the keep-warm choice, so every light on the base goes out; the 175 °F choice is kept for the next start.",
+      "manual": "p. 9, part G; p. 14, stopping and restarting",
+      "target": {"control": "start_cancel"},
+      "done": {"operating_mode": "standby", "heater_state": "inactive", "warm_selection": "disabled"},
+      "do": [
+        {"press": "start_cancel"},
+        {"wait": 2.0}
+      ]
+    },
+    {
+      "title": "OPEN releases the latched lid",
+      "text": "Pulling the closed lid does nothing: a latch holds it shut. Press OPEN on the handle: the latch lets go and the lid swings up slowly by itself, taking about 3 seconds. Push it shut and it latches again.",
+      "manual": "p. 9, parts E and F; p. 12, steps 1 and 2",
+      "target": {"control": "lid_release"},
+      "done": {"lid_position": "open", "lid_action": "free"},
+      "do": [
+        {"switch": "lid", "to": "open"},
+        {"wait": 0.8},
+        {"press": "lid_release"},
+        {"wait": 3.6},
+        {"switch": "lid", "to": "closed_locked"},
+        {"wait": 1.0}
+      ]
+    }
+  ]
+}

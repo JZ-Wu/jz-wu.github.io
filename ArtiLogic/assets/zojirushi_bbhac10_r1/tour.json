@@ -1,0 +1,163 @@
+{
+  "title": "Twist-lock pan and kneading drive",
+  "steps": [
+    {
+      "title": "Open the lid",
+      "text": "Lift the lid: it swings up on its rear hinge and rests open, because the hinge has two rest positions. Opening the lid does not stop the bread maker: the blade keeps kneading with the lid open, as when you add ingredients during a course.",
+      "manual": "p. 5, parts diagram; pp. 9-11",
+      "target": {
+        "control": "lid"
+      },
+      "done": {
+        "lid_position": "open"
+      },
+      "do": [
+        {
+          "switch": "lid",
+          "to": "open"
+        }
+      ]
+    },
+    {
+      "title": "Twist the baking pan out",
+      "text": "Raise the pan's handle and take the pan out: it first turns counterclockwise to free its bayonet, then lifts straight up. The kneading blade rides along on the pan's spindle; the motor's drive stays behind in the chamber.",
+      "manual": "p. 5, removing and attaching the baking pan; p. 11, steps 5-6",
+      "target": {
+        "accessory": "pan_body"
+      },
+      "done": {
+        "baking_pan_at_pan_socket": "apart"
+      },
+      "do": [
+        {
+          "switch": "pan_handle",
+          "to": "raised"
+        },
+        {
+          "take": "pan_body"
+        }
+      ]
+    },
+    {
+      "title": "Lift the kneading blade off",
+      "text": "The kneading blade lifts straight off the spindle. Its hole matches the shape of the shaft, so the shaft can turn it; to refit it you line the hole up with the shaft and push it all the way down.",
+      "manual": "p. 5, attaching the kneading blade; p. 10, step 1; p. 35, Kneading Blade",
+      "target": {
+        "accessory": "blade_body"
+      },
+      "done": {
+        "kneading_blade_at_blade_socket": "apart"
+      },
+      "do": [
+        {
+          "take": "blade_body"
+        }
+      ]
+    },
+    {
+      "title": "Put blade and pan back",
+      "text": "Reassemble in reverse order: the blade onto the spindle, the pan into the chamber, the handle folded down. The pan is set in but not turned yet, so its bayonet is not locked.",
+      "manual": "p. 10, steps 1-2",
+      "target": {
+        "accessory": "pan_body"
+      },
+      "done": {
+        "kneading_blade_at_blade_socket": "joined",
+        "baking_pan_at_pan_socket": "misaligned",
+        "pan_handle_position": "folded"
+      },
+      "do": [
+        {
+          "put": "blade_body"
+        },
+        {
+          "put": "pan_body"
+        },
+        {
+          "wait": 1.6
+        },
+        {
+          "switch": "pan_handle",
+          "to": "folded"
+        }
+      ]
+    },
+    {
+      "title": "Choose COOKIE/PASTA DOUGH",
+      "text": "Press COOKIE/PASTA DOUGH: its lamp blinks to show the choice, the course and crust readouts go blank, and the time disappears, because this course shows its time only once it starts.",
+      "manual": "p. 26, flow chart and step 4",
+      "target": {
+        "control": "cookie_key"
+      },
+      "done": {
+        "selected_course": "cookie_pasta"
+      },
+      "do": [
+        {
+          "press": "cookie_key"
+        }
+      ]
+    },
+    {
+      "title": "Start: the motor runs, the blade does not",
+      "text": "Press START: one beep, the operation lamp on START lights, the display shows 0:08 and KNEAD, and the motor runs. The blade stays still, though: the drive reaches the pan's spindle only when the pan is locked.",
+      "manual": "p. 6, START/RESET; p. 26, step 4",
+      "target": {
+        "control": "start_key"
+      },
+      "done": {
+        "operating_state": "running",
+        "motor_state": "rotating"
+      },
+      "do": [
+        {
+          "press": "start_key"
+        },
+        {
+          "look": {
+            "accessory": "blade_body"
+          }
+        },
+        {
+          "wait": 1.5
+        }
+      ]
+    },
+    {
+      "title": "Lock the pan: the blade kneads",
+      "text": "Turn the pan clockwise until the bayonet locks. The drive now reaches the spindle and the blade turns, one turn per second. The release paddle under the pan is coupled one to one with the spindle and turns too; the log reports it as RELEASE BLADE turning.",
+      "manual": "p. 5, removing and attaching the baking pan; p. 10, step 2",
+      "target": {
+        "accessory": "pan_body"
+      },
+      "done": {
+        "baking_pan_at_pan_socket": "joined"
+      },
+      "do": [
+        {
+          "switch": "pan_body"
+        },
+        {
+          "wait": 2
+        }
+      ]
+    },
+    {
+      "title": "Hold START/RESET to cancel",
+      "text": "A short press starts, a long press cancels. Hold START/RESET until it beeps (about 2 seconds): the course is cancelled, the blade stops, the operation lamp goes out and the cookie lamp blinks again.",
+      "manual": "p. 6, START/RESET; p. 10, cancelling",
+      "target": {
+        "control": "start_key"
+      },
+      "done": {
+        "operating_state": "ready"
+      },
+      "do": [
+        {
+          "press": "start_key",
+          "hold": 2.5
+        }
+      ]
+    }
+  ]
+}

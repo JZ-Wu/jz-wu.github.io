@@ -1,0 +1,86 @@
+{
+  "title": "Keypad, auto-lock, door bolt and backup key",
+  "steps": [
+    {
+      "title": "One tap on Confirm/Lock locks the door",
+      "text": "With no code typed, tap the Confirm/Lock key on the outside keypad. The motor throws the bolt and turns the inside thumbturn to its locked position; the same key also confirms codes, so it locks only when no digits have been entered.",
+      "manual": "p. 2, fig. 39, Door Lock Local Settings",
+      "target": {"touch": "input_confirm"},
+      "done": {"bolt_state": "extended"},
+      "do": [
+        {"press": "input_confirm"},
+        {"wait": 1.5}
+      ]
+    },
+    {
+      "title": "The bolt holds the door shut",
+      "text": "Pull the door: it does not move, and the page names the lock that stops it. While the bolt is out and the door is closed, the bolt reaches into the strike plate on the frame, so the door stays shut until the bolt is drawn back.",
+      "manual": "p. 1, fig. 2; p. 2, figs. 10 and 30-31",
+      "target": {"control": "door"},
+      "do": [
+        {"switch": "door", "to": "open"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "The code draws the bolt back",
+      "text": "Type the stored code 2-4-6-8-1-0 and tap Confirm/Lock: the motor draws the bolt back and turns the thumbturn upright again, so the door now swings open. Digits count only in the right order: a wrong digit spoils the attempt until Confirm/Lock is tapped again.",
+      "manual": "p. 2, fig. 39, Door Lock Local Settings",
+      "target": {"touch": "input_two"},
+      "done": {"bolt_state": "retracted", "input_door": "open"},
+      "do": [
+        {"press": "input_two"},
+        {"press": "input_four"},
+        {"press": "input_six"},
+        {"press": "input_eight"},
+        {"press": "input_one"},
+        {"press": "input_zero"},
+        {"press": "input_confirm"},
+        {"wait": 1.5},
+        {"switch": "door", "to": "open"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Shut the door: it locks itself",
+      "text": "Close the door and watch the inside thumbturn. Closing starts the auto-lock countdown (set to 5 seconds here); when it runs out, the motor throws the bolt and turns the thumbturn to locked, with no key or code. Opening the door during the countdown would cancel it.",
+      "manual": "p. 2, fig. 41, Auto-Lock",
+      "target": {"control": "door"},
+      "done": {"bolt_state": "extended"},
+      "do": [
+        {"switch": "door", "to": "closed"},
+        {"wait": 1.0},
+        {"look": {"control": "thumbturn"}},
+        {"wait": 5.5}
+      ]
+    },
+    {
+      "title": "No key, no turn",
+      "text": "Slide the cover on the outside panel down to uncover the keyhole, then try to turn the cylinder by hand. It does not move: the cylinder is held until one of the two keys is inserted, as the lock note says.",
+      "manual": "p. 2, fig. 10, keyhole",
+      "target": {"control": "key_cylinder"},
+      "done": {"input_keyhole_slide": "exposed"},
+      "do": [
+        {"switch": "keyhole_slide", "to": "exposed"},
+        {"wait": 0.5},
+        {"switch": "key_cylinder", "to": "unlock"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Key in, quarter turn, door open",
+      "text": "Insert a key and turn it a quarter turn: the bolt draws back and the door opens. Unlocking by key is mechanical and needs no battery power, which is why the lock comes with two keys as a backup.",
+      "manual": "p. 2, figs. 6 and 10",
+      "target": {"accessory": "key_first_body"},
+      "done": {"mechanical_key_first_at_key_slot": "joined", "bolt_state": "retracted", "input_door": "open"},
+      "do": [
+        {"put": "key_first_body"},
+        {"wait": 1.0},
+        {"switch": "key_cylinder", "to": "unlock"},
+        {"wait": 1.5},
+        {"switch": "door", "to": "open"},
+        {"wait": 1.0}
+      ]
+    }
+  ]
+}

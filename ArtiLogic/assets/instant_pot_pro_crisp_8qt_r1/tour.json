@@ -1,0 +1,105 @@
+{
+  "title": "Twist-lock lids, pot check, lid-lift pause",
+  "steps": [
+    {
+      "title": "Choose Air Fry",
+      "text": "Press Air Fry: its light, the air-fry icon and the °F label come on and the display shows the default time, 18:00. The dial turns to change the value shown and also pushes in: push it to confirm the time and the display moves on to the temperature, 400 °F.",
+      "manual": "p. 38-39, Air Fry",
+      "target": {"control": "air_fry_button"},
+      "done": {"selected_program": "air_fry", "edit_field": "temperature_value"},
+      "do": [
+        {"press": "air_fry_button"},
+        {"wait": 1.5},
+        {"press": "control_dial_button"}
+      ]
+    },
+    {
+      "title": "No inner pot: the display says Pot",
+      "text": "Lift the inner pot out and press Start. The cooker refuses and the display shows Pot: no program heats unless the pot sits on the heating plate.",
+      "manual": "p. 5, 7, 11, 26, 39, 55 (Pot)",
+      "target": {"accessory": "inner_pot_body"},
+      "done": {"display_message": "pot"},
+      "do": [
+        {"take": "inner_pot_body"},
+        {"wait": 1.0},
+        {"press": "start_button"}
+      ]
+    },
+    {
+      "title": "Pot, basket and air fryer lid go back",
+      "text": "Press Cancel to clear Pot, put the pot back and set the fryer basket in it (the basket is clipped onto its base and comes with it). Set the air fryer lid in its track: it rests there unlocked, turned a little short of its closed position.",
+      "manual": "p. 12, 17, 38-41; p. 11, 24-25, Air Frying Lid; Open/Close the Lid",
+      "target": {"accessory": "air_lid_body"},
+      "done": {"inner_pot_at_inner_pot_seat": "joined", "basket_base_at_pot_accessory_seat": "joined", "air_lid_at_cooker_lid_mount": "misaligned"},
+      "do": [
+        {"press": "cancel_button"},
+        {"put": "inner_pot_body"},
+        {"wait": 0.8},
+        {"put": "basket_base_body"},
+        {"wait": 0.8},
+        {"put": "air_lid_body"},
+        {"wait": 1.6}
+      ]
+    },
+    {
+      "title": "Turn the lid to lock, then Start",
+      "text": "Turn the lid to lock it. That alone starts nothing (the log notes it), because the cooker checks the lid when you press Start: press Air Fry and Start. With the pot in and the lid locked, the display shows On and the three pre-heat segments of the progress bar light up.",
+      "manual": "p. 13, Figure 1, Progress Bar; p. 38-39, Air Fry",
+      "target": {"control": "start_button"},
+      "done": {"operating_stage": "preheating", "selected_program": "air_fry"},
+      "do": [
+        {"switch": "air_lid_body"},
+        {"wait": 0.8},
+        {"press": "air_fry_button"},
+        {"press": "start_button"}
+      ]
+    },
+    {
+      "title": "Lift the lid: frying pauses",
+      "text": "Lift the air fryer lid off. Heating stops at once, the progress bar goes dark and the display shows the 18:00 still to cook. A 3-minute timer starts: if the lid is not back by then, the program ends.",
+      "manual": "p. 39, Turn",
+      "target": {"accessory": "air_lid_body"},
+      "done": {"operating_stage": "paused"},
+      "do": [
+        {"take": "air_lid_body"}
+      ]
+    },
+    {
+      "title": "Set it down, turn it: frying resumes",
+      "text": "Set the lid back in its track: resting unlocked, it does not count as closed and the cooker stays paused. Turn it to lock and pre-heating resumes (On).",
+      "manual": "p. 39, Turn",
+      "target": {"accessory": "air_lid_body"},
+      "done": {"operating_stage": "preheating"},
+      "do": [
+        {"put": "air_lid_body"},
+        {"wait": 2.0},
+        {"switch": "air_lid_body"}
+      ]
+    },
+    {
+      "title": "Swap to the pressure lid",
+      "text": "Lift the air fryer lid off and press Cancel: the program ends and the display shows OFF. Both lids use the same twist-lock mount: set the pressure lid in the track, but do not turn it yet.",
+      "manual": "p. 20-21",
+      "target": {"accessory": "pressure_lid_body"},
+      "done": {"operating_stage": "standby", "pressure_lid_at_cooker_lid_mount": "misaligned"},
+      "do": [
+        {"take": "air_lid_body"},
+        {"wait": 1.0},
+        {"press": "cancel_button"},
+        {"put": "pressure_lid_body"},
+        {"wait": 1.6}
+      ]
+    },
+    {
+      "title": "Pressure lid not locked: Lid",
+      "text": "Press Pressure Cook (its light and the High label come on, the display shows 0:35 for 35 minutes) and Start. The display shows Lid: pressure cooking starts only with the pressure lid turned to lock. To see it start, press Cancel, turn the lid, then Pressure Cook and Start.",
+      "manual": "p. 26-27, Pressure Cook; p. 15, 54-55 (Lid, Pot, C9)",
+      "target": {"control": "pressure_cook_button"},
+      "done": {"display_message": "lid"},
+      "do": [
+        {"press": "pressure_cook_button"},
+        {"press": "start_button"}
+      ]
+    }
+  ]
+}

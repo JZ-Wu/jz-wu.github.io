@@ -1,0 +1,244 @@
+{
+  "title": "Braced legs, clamped mast, brightness, plug",
+  "steps": [
+    {
+      "title": "Unstrap the legs and brace them",
+      "text": "A buckled strap holds each outrigger folded, so unbuckle it before swinging the leg out. Then swing out the cross brace on the left leg: with its captive pin engaged, it locks itself and both legs open.",
+      "manual": "p. 1, GENERAL OPERATION, first paragraph",
+      "target": {
+        "control": "left_strap"
+      },
+      "done": {
+        "left_leg_position": "deployed",
+        "right_leg_position": "deployed",
+        "brace_position": "deployed"
+      },
+      "do": [
+        {
+          "switch": "left_strap",
+          "to": "released"
+        },
+        {
+          "switch": "left_leg",
+          "to": "deployed"
+        },
+        {
+          "switch": "right_strap",
+          "to": "released"
+        },
+        {
+          "switch": "right_leg",
+          "to": "deployed"
+        },
+        {
+          "switch": "cross_brace",
+          "to": "deployed"
+        }
+      ]
+    },
+    {
+      "title": "Pull the pin, raise the pole",
+      "text": "For carrying, a tethered pin through the handle holds the pole folded. Pull the pin and swing the pole up: it clicks into its upright catch and stays locked there.",
+      "manual": "p. 1, GENERAL OPERATION, second paragraph",
+      "target": {
+        "control": "handle_pin"
+      },
+      "done": {
+        "pole_position": "upright",
+        "pole_lock_status": "locked"
+      },
+      "do": [
+        {
+          "switch": "handle_pin",
+          "to": "withdrawn"
+        },
+        {
+          "switch": "pole_pivot",
+          "to": "upright"
+        }
+      ]
+    },
+    {
+      "title": "A closed clamp holds its section",
+      "text": "Try to pull up the first telescope section while its clamp lever is closed: it does not move, and the page explains that the lever must be opened first. Each of the four sections has its own clamp lever.",
+      "manual": "p. 1, GENERAL OPERATION, second paragraph",
+      "target": {
+        "control": "section_one"
+      },
+      "do": [
+        {
+          "switch": "section_one",
+          "to": "extended"
+        },
+        {
+          "wait": 0.5
+        }
+      ]
+    },
+    {
+      "title": "Open, extend, close",
+      "text": "Open clamp lever 1, pull the section up and close the lever: the section is clamped at its new height. Section 2 has its own lever and works the same way, so the mast grows one section at a time.",
+      "manual": "p. 1, GENERAL OPERATION, second paragraph",
+      "target": {
+        "control": "lever_one"
+      },
+      "done": {
+        "section_one_position": "extended",
+        "lever_one_position": "closed",
+        "section_two_position": "extended",
+        "lever_two_position": "closed"
+      },
+      "do": [
+        {
+          "switch": "lever_one",
+          "to": "open",
+          "keepView": true
+        },
+        {
+          "switch": "section_one",
+          "to": "extended"
+        },
+        {
+          "wait": 0.8
+        },
+        {
+          "switch": "lever_one",
+          "to": "closed",
+          "keepView": true
+        },
+        {
+          "switch": "lever_two",
+          "to": "open",
+          "keepView": true
+        },
+        {
+          "switch": "section_two",
+          "to": "extended"
+        },
+        {
+          "wait": 0.8
+        },
+        {
+          "switch": "lever_two",
+          "to": "closed",
+          "keepView": true
+        }
+      ]
+    },
+    {
+      "title": "Aim the head",
+      "text": "The neck swivels through 90 degrees between two end stops, with a click stop halfway. Tilt the head to the halfway stop, then on to the far stop.",
+      "manual": "p. 1, GENERAL OPERATION, head swivel and stops",
+      "target": {
+        "control": "head_swivel"
+      },
+      "done": {
+        "head_angle_position": "second_stop"
+      },
+      "do": [
+        {
+          "switch": "head_swivel",
+          "to": "intermediate"
+        },
+        {
+          "wait": 0.6
+        },
+        {
+          "switch": "head_swivel",
+          "to": "second_stop"
+        }
+      ]
+    },
+    {
+      "title": "Switch on, step the brightness",
+      "text": "Flip the three-way switch to BATTERY: the twelve LEDs light at High. Each press of the button in the middle of the lens steps the light down, to Medium and then Low; one more press would go back to High.",
+      "manual": "p. 1, GENERAL OPERATION, three-position switch and brightness switch paragraphs",
+      "target": {
+        "control": "power_selector"
+      },
+      "done": {
+        "brightness_mode": "low",
+        "light_output": "low"
+      },
+      "do": [
+        {
+          "switch": "power_selector",
+          "to": "battery"
+        },
+        {
+          "look": {
+            "control": "brightness_button"
+          }
+        },
+        {
+          "press": "brightness_button"
+        },
+        {
+          "wait": 0.6
+        },
+        {
+          "press": "brightness_button"
+        }
+      ]
+    },
+    {
+      "title": "Run it from the power cord",
+      "text": "Push the keyed plug into the socket by the handle, then flip the switch to EXT. PWR: the lamp now runs from the cord, at the brightness chosen last, and the green LED shows that the battery is full.",
+      "manual": "p. 1, GENERAL OPERATION, external power cord; CHARGING, socket, key and indicator lights",
+      "target": {
+        "accessory": "connector_body"
+      },
+      "done": {
+        "power_selection": "external",
+        "power_connector_at_power_socket": "joined",
+        "light_output": "low",
+        "charging_status": "charged"
+      },
+      "do": [
+        {
+          "put": "connector_body"
+        },
+        {
+          "wait": 0.6
+        },
+        {
+          "switch": "power_selector",
+          "to": "external"
+        },
+        {
+          "look": {
+            "control": "brightness_button"
+          }
+        },
+        {
+          "wait": 1.0
+        }
+      ]
+    },
+    {
+      "title": "Pull the plug",
+      "text": "Pull the plug out: on EXT. PWR the lamp runs only from the cord, so it goes dark and the green LED goes out. Flip back to BATTERY to light it from the battery again.",
+      "manual": "p. 1, GENERAL OPERATION, three-position switch paragraph and external power Note",
+      "target": {
+        "accessory": "connector_body"
+      },
+      "done": {
+        "power_connector_at_power_socket": "apart",
+        "light_output": "dark"
+      },
+      "do": [
+        {
+          "take": "connector_body"
+        },
+        {
+          "look": {
+            "control": "brightness_button"
+          }
+        },
+        {
+          "wait": 1.0
+        }
+      ]
+    }
+  ]
+}

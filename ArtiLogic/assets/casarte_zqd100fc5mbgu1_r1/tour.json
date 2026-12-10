@@ -1,0 +1,90 @@
+{
+  "title": "Long presses, panel lock and drawer interlocks",
+  "steps": [
+    {
+      "title": "A tap does nothing; hold POWER 3 seconds",
+      "text": "Tap the power key: the cabinet stays off, because the tap lets go before the 3-second hold timer runs out. Hold the key for 3 seconds instead: one beep, the display wakes with the cabinet temperature, and the program keys now respond.",
+      "manual": "p. 10, 4.2 Keys (power key)",
+      "target": {"touch": "power_touch_input"},
+      "done": {"machine_state": "enabled"},
+      "do": [
+        {"press": "power_touch_input"},
+        {"wait": 1.2},
+        {"press": "power_touch_input", "hold": 3.5},
+        {"look": {"part": "numeric_display"}},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Hold LOCK: the panel refuses the keys",
+      "text": "Hold the lock key for 3 seconds: the lock lamp lights and the panel is locked, so a press on the disinfection key only gets two short beeps and starts nothing. Holding the lock key for 3 seconds again unlocks the panel.",
+      "manual": "p. 10, 4.2 Keys (lock key); p. 11, Buzzer tones",
+      "target": {"touch": "lock_touch_input"},
+      "done": {"panel_lock_state": "locked", "operation_feedback": "rejected"},
+      "do": [
+        {"press": "lock_touch_input", "hold": 3.5},
+        {"wait": 0.5},
+        {"press": "disinfection_touch_input"},
+        {"wait": 1.0},
+        {"press": "lock_touch_input", "hold": 3.5},
+        {"wait": 0.8}
+      ]
+    },
+    {
+      "title": "No start with a drawer open",
+      "text": "Pull out the upper drawer and press the plate-warming key: two short beeps and nothing starts, because every program needs both drawers fully shut. Then push the drawer back in.",
+      "manual": "p. 6, 1.2 Use; p. 11, Door switch protection",
+      "target": {"control": "upper_door"},
+      "done": {"upper_door_position": "open", "operation_feedback": "rejected"},
+      "do": [
+        {"switch": "upper_door", "to": "open"},
+        {"wait": 1.5},
+        {"press": "warming_touch_input"},
+        {"wait": 1.0},
+        {"switch": "upper_door", "to": "closed"},
+        {"wait": 1.5}
+      ]
+    },
+    {
+      "title": "Opening a drawer pauses warming",
+      "text": "Press the plate-warming key: its lamp lights and the 5-minute program starts. Pull the upper drawer out while it runs: the buzzer sounds and the program clock pauses until the drawer is pushed back, and a drawer left open for 5 minutes would cancel the program.",
+      "manual": "p. 10, 4.3 Functions (warming); p. 11, Door switch protection",
+      "target": {"touch": "warming_touch_input"},
+      "done": {"active_program": "warming", "door_alarm": "sounding", "program_clock": "frozen"},
+      "do": [
+        {"press": "warming_touch_input"},
+        {"wait": 1.2},
+        {"switch": "upper_door", "to": "open"},
+        {"wait": 2.5},
+        {"switch": "upper_door", "to": "closed"},
+        {"wait": 2.0}
+      ]
+    },
+    {
+      "title": "Disinfection locks both drawers",
+      "text": "Press the disinfection key: the 40-minute disinfection program takes over from warming, its lamp lights, and a lock holds both drawers shut. Pulling the upper drawer gets nowhere, and the page names the lock that holds it.",
+      "manual": "p. 10, 4.2 Keys (disinfection key); p. 11, Door lock",
+      "target": {"touch": "disinfection_touch_input"},
+      "done": {"active_program": "disinfection", "door_lock_state": "locked"},
+      "do": [
+        {"press": "disinfection_touch_input"},
+        {"wait": 1.2},
+        {"switch": "upper_door", "to": "open"},
+        {"wait": 1.5}
+      ]
+    },
+    {
+      "title": "Cancelled, yet locked for 10 minutes",
+      "text": "Press the disinfection key again to cancel: the program and its lamp go off, but the lower drawer still will not open. After a manual cancel the lock lets go only when a 10-minute countdown ends, as the manual warns that the chamber stays hot for a while.",
+      "manual": "p. 11, Door lock; p. 6, 1.2 Use",
+      "target": {"control": "lower_door"},
+      "done": {"active_program": "idle", "door_lock_state": "locked", "unlock_clock": "running"},
+      "do": [
+        {"press": "disinfection_touch_input"},
+        {"wait": 1.2},
+        {"switch": "lower_door", "to": "open"},
+        {"wait": 1.5}
+      ]
+    }
+  ]
+}

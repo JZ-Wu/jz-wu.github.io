@@ -1,0 +1,163 @@
+{
+  "title": "Toggle keys, Sneak-A-Cup pause, hinged lids",
+  "steps": [
+    {
+      "title": "Open the top cover",
+      "text": "Open the top cover: it swings up on its rear hinge and uncovers the water tank and the brew basket with its paper filter, while the showerhead that sprays hot water into the basket rides up on the cover's underside. Close it again before brewing.",
+      "manual": "p. 6, steps 1, 4 and 11",
+      "target": {
+        "control": "top_cover"
+      },
+      "done": {
+        "top_cover_position": "open"
+      },
+      "do": [
+        {
+          "switch": "top_cover",
+          "to": "open"
+        },
+        {
+          "wait": 2.5
+        },
+        {
+          "switch": "top_cover",
+          "to": "closed"
+        }
+      ]
+    },
+    {
+      "title": "STRONG toggles on and off",
+      "text": "The keys are spring-return push keys, so the program, not the key, remembers the setting. Press STRONG and the STRONG light comes on; press it again and the light goes off. Leave it on for this brew.",
+      "manual": "p. 6, steps 8 and 9",
+      "target": {
+        "control": "strong_button"
+      },
+      "done": {
+        "brew_strength": "strong"
+      },
+      "do": [
+        {
+          "press": "strong_button"
+        },
+        {
+          "wait": 0.8
+        },
+        {
+          "press": "strong_button"
+        },
+        {
+          "wait": 0.8
+        },
+        {
+          "press": "strong_button"
+        }
+      ]
+    },
+    {
+      "title": "Start a hot brew",
+      "text": "Press BREW. The machine is idle, so the program starts a hot brew: the BREW key lights blue, and Device state shows the heater and the warming plate switching on and coffee dripping.",
+      "manual": "p. 6, steps 8-10",
+      "target": {
+        "control": "brew_button"
+      },
+      "done": {
+        "operating_state": "brewing_hot"
+      },
+      "do": [
+        {
+          "press": "brew_button"
+        }
+      ]
+    },
+    {
+      "title": "ICED COFFEE does nothing mid-brew",
+      "text": "While the hot brew runs, press ICED COFFEE. Nothing happens, and the page explains why: this key starts an iced brew only when the machine is idle.",
+      "target": {
+        "control": "iced_button"
+      },
+      "do": [
+        {
+          "press": "iced_button"
+        },
+        {
+          "wait": 2.0
+        }
+      ]
+    },
+    {
+      "title": "Sneak a cup: lift the carafe",
+      "text": "Lift the carafe off the warming plate. The program watches whether the carafe sits on its seat on the plate: with it gone, the drip pauses and a 30-second timer starts (see Device state), because the manual warns that the basket can overflow if the carafe stays away longer.",
+      "manual": "p. 6, SNEAK-A-CUP FEATURE",
+      "target": {
+        "accessory": "carafe_body"
+      },
+      "done": {
+        "operating_state": "paused_hot",
+        "absence_timer": "running"
+      },
+      "do": [
+        {
+          "take": "carafe_body"
+        }
+      ]
+    },
+    {
+      "title": "Flip the carafe lid",
+      "text": "The lid is hinged to the carafe: flip it open to pour, then close it. While it is open, the risk line on the board beside the machine flags an overflow risk, because the lid has to be closed for brewing.",
+      "manual": "p. 6, step 5",
+      "target": {
+        "control": "carafe_cover"
+      },
+      "done": {
+        "carafe_cover_position": "open"
+      },
+      "do": [
+        {
+          "switch": "carafe_cover",
+          "to": "open"
+        },
+        {
+          "wait": 2.0
+        },
+        {
+          "switch": "carafe_cover",
+          "to": "closed"
+        }
+      ]
+    },
+    {
+      "title": "Put the carafe back",
+      "text": "Set the carafe back on the warming plate. Its seat is occupied again, so brewing resumes by itself and the 30-second timer is cancelled.",
+      "manual": "p. 6, SNEAK-A-CUP FEATURE",
+      "target": {
+        "accessory": "carafe_body"
+      },
+      "done": {
+        "carafe_at_carafe_seat": "joined",
+        "operating_state": "brewing_hot",
+        "absence_timer": "idle"
+      },
+      "do": [
+        {
+          "put": "carafe_body"
+        }
+      ]
+    },
+    {
+      "title": "Press BREW again to stop",
+      "text": "Press BREW again. The same key now stops the brew: the blue light goes out, and the heater, the warming plate and the drip stop. STRONG keeps its setting until you press it again.",
+      "manual": "p. 6, note on stopping",
+      "target": {
+        "control": "brew_button"
+      },
+      "done": {
+        "operating_state": "idle"
+      },
+      "do": [
+        {
+          "press": "brew_button"
+        }
+      ]
+    }
+  ]
+}

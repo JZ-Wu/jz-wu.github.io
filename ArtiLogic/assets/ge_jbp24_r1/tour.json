@@ -1,0 +1,200 @@
+{
+  "title": "Push-to-turn knobs, self-clean latch, broiler pan",
+  "steps": [
+    {
+      "title": "Try to turn a surface knob",
+      "text": "Try to turn the REAR RIGHT knob without pushing it in: it stays at OFF. Like the real push-to-turn knob, the program holds each surface knob in place until it is pushed in, and the page shows the lock and what releases it.",
+      "manual": "p. 7, How to Set",
+      "target": {
+        "control": "rear_right_knob"
+      },
+      "do": [
+        {
+          "switch": "rear_right_knob"
+        },
+        {
+          "wait": 1.0
+        }
+      ]
+    },
+    {
+      "title": "Push in, then turn",
+      "text": "Keep the knob pushed in and turn it one click clockwise: it lands on HI, the coil switches on with a click and the SURFACE UNIT ON light comes on. Let go, and the lock holds the knob at its new setting.",
+      "manual": "p. 7, How to Set; p. 7, surface unit ON indicator light",
+      "target": {
+        "control": "rear_right_press"
+      },
+      "done": {
+        "rear_right_setting": [
+          "low",
+          "level_1",
+          "level_2",
+          "level_3",
+          "level_4",
+          "level_5",
+          "level_6",
+          "level_7",
+          "level_8",
+          "level_9",
+          "high"
+        ]
+      },
+      "do": [
+        {
+          "latch": "rear_right_press"
+        },
+        {
+          "switch": "rear_right_knob"
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "latch": "rear_right_press"
+        }
+      ]
+    },
+    {
+      "title": "Set the oven to 350 °F",
+      "text": "Turn the OVEN TEMPERATURE knob to 350: the display shows 350 for a few seconds, then goes back to the clock, which flashes 12:00 until it is set. The OVEN ON light stays lit while the oven heats.",
+      "manual": "p. 8, Oven Temperature Knob; p. 9, How to Set the Oven for Baking or Roasting",
+      "target": {
+        "control": "oven_temperature_knob"
+      },
+      "done": {
+        "oven_operation": "preheating"
+      },
+      "do": [
+        {
+          "switch": "oven_temperature_knob",
+          "to": "temp_350"
+        }
+      ]
+    },
+    {
+      "title": "The latch locks the door",
+      "text": "Turn the oven knob back to OFF and slide the CLEAN DOOR LATCH across. Now try to open the door: it does not move, because the latch holds it shut, and the page explains the lock.",
+      "manual": "p. 15, How to Set the Oven for Cleaning",
+      "target": {
+        "control": "door_latch"
+      },
+      "do": [
+        {
+          "switch": "oven_temperature_knob",
+          "to": "disabled"
+        },
+        {
+          "wait": 0.6
+        },
+        {
+          "switch": "door_latch",
+          "to": "latched"
+        },
+        {
+          "switch": "oven_door",
+          "to": "open"
+        },
+        {
+          "wait": 1.0
+        }
+      ]
+    },
+    {
+      "title": "Self-clean starts behind the latch",
+      "text": "With the door latched, turn the knob to CLEAN: the self-clean cycle starts, the CLEAN light comes on and the display shows the cleaning time left, 4:00 hours. The program starts this cycle only behind a closed latch. Press CLOCK to see the time of day instead.",
+      "manual": "p. 15, How to Set the Oven for Cleaning; p. 16, After a Clean Cycle",
+      "target": {
+        "control": "oven_temperature_knob"
+      },
+      "done": {
+        "clean_status": "running"
+      },
+      "do": [
+        {
+          "switch": "oven_temperature_knob",
+          "to": "clean"
+        },
+        {
+          "wait": 2.0
+        },
+        {
+          "press": "clock_touch"
+        }
+      ]
+    },
+    {
+      "title": "Unlatch and open the door",
+      "text": "Turn the knob back to OFF to stop cleaning and slide the latch back: the door is free again. Lower it: it rests half open at BROIL STOP, then opens fully.",
+      "manual": "p. 15, How to Set the Oven for Cleaning; p. 10, How to Set the Oven for Broiling",
+      "target": {
+        "control": "oven_door"
+      },
+      "done": {
+        "latch_position": "unlatched",
+        "door_position": "open"
+      },
+      "do": [
+        {
+          "switch": "oven_temperature_knob",
+          "to": "disabled"
+        },
+        {
+          "switch": "door_latch",
+          "to": "unlatched"
+        },
+        {
+          "switch": "oven_door",
+          "to": "broil_stop"
+        },
+        {
+          "wait": 1.2
+        },
+        {
+          "switch": "oven_door",
+          "to": "open"
+        }
+      ]
+    },
+    {
+      "title": "Broiler pan and grid ride on the rack",
+      "text": "Put the broiler pan in: it sits on rack 1 with the grid on top. Pull the rack out to its stop and both come along, because the grid rests on the pan and the pan rests on the rack.",
+      "manual": "p. 20, Broiler Pan & Grid; p. 9, Before you begin",
+      "target": {
+        "accessory": "broiler_pan_body"
+      },
+      "done": {
+        "broiler_pan_at_rack_one_pan_seat": "joined",
+        "rack_one_extension": "stop"
+      },
+      "do": [
+        {
+          "put": "broiler_pan_body"
+        },
+        {
+          "wait": 1.2
+        },
+        {
+          "switch": "rack_one_slide",
+          "to": "stop"
+        }
+      ]
+    },
+    {
+      "title": "Lift the grid off the pan",
+      "text": "Lift the grid off: it comes away on its own and the pan stays on the rack, because they are two separate parts. Click the grid again to set it back on the pan.",
+      "manual": "p. 20, Broiler Pan & Grid",
+      "target": {
+        "accessory": "broiler_grid_body"
+      },
+      "done": {
+        "broiler_grid_at_broiler_grid_seat": "apart",
+        "broiler_pan_at_rack_one_pan_seat": "joined"
+      },
+      "do": [
+        {
+          "take": "broiler_grid_body"
+        }
+      ]
+    }
+  ]
+}

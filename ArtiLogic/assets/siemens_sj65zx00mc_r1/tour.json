@@ -1,0 +1,116 @@
+{
+  "title": "Delayed start, racks, latches and door pause",
+  "steps": [
+    {
+      "title": "Set a 2-hour delayed start, then cancel",
+      "text": "Press Power, then Delay, then + twice: the display shows a 2-hour delay. Press Start and the machine waits, counting the time to the start down second by second on the light it projects onto the floor. Holding Power/Reset for 4 seconds cancels the delay; the cancel takes about a minute, and only then does the machine take a new start.",
+      "manual": "p. 26, section 14.4; p. 27, sections 14.5-14.8",
+      "target": {"touch": "delay_input"},
+      "done": {"operating_state": "delayed"},
+      "do": [
+        {"press": "power_input"},
+        {"press": "delay_input"},
+        {"press": "plus_input"},
+        {"press": "plus_input"},
+        {"press": "start_input"},
+        {"look": {"part": "main_display"}},
+        {"wait": 3},
+        {"press": "power_input", "hold": 4.5},
+        {"wait": 1.5}
+      ]
+    },
+    {
+      "title": "Racks roll out and stay on their rails",
+      "text": "Open the door fully and pull out the upper rack, the lower rack and the cutlery drawer: each runs out on its rails to an end stop and stays mounted there, so it is loaded in place. The program does not react to the door now; it only pauses a program that is running.",
+      "manual": "pp. 18-19, section 8",
+      "target": {"control": "lower_basket"},
+      "done": {"upper_basket_position": "extended", "lower_basket_position": "extended", "cutlery_position": "extended"},
+      "do": [
+        {"switch": "door", "to": "open"},
+        {"wait": 2},
+        {"switch": "upper_basket", "to": "extended"},
+        {"wait": 2.5},
+        {"switch": "lower_basket", "to": "extended"},
+        {"wait": 2.5},
+        {"switch": "cutlery_drawer", "to": "extended"},
+        {"wait": 3},
+        {"switch": "cutlery_drawer", "to": "inserted"},
+        {"wait": 2},
+        {"switch": "upper_basket", "to": "inserted"},
+        {"wait": 3}
+      ]
+    },
+    {
+      "title": "Folding plate rows are latched upright",
+      "text": "Try to fold the first row of plate supports in the lower rack: it does not move, because a latch holds it upright. Press the row's latch and it folds flat; the second row has its own latch. Raising a row clicks it back under its latch.",
+      "manual": "pp. 18-19, section 8.3",
+      "target": {"control": "tines_first"},
+      "done": {"tines_first_position": "folded", "tines_second_position": "folded"},
+      "do": [
+        {"switch": "tines_first", "to": "folded"},
+        {"wait": 2},
+        {"press": "tines_first_release"},
+        {"switch": "tines_first", "to": "folded"},
+        {"wait": 2},
+        {"press": "tines_second_release"},
+        {"switch": "tines_second", "to": "folded"},
+        {"wait": 2.5},
+        {"switch": "tines_first", "to": "upright"},
+        {"wait": 1.5},
+        {"switch": "tines_second", "to": "upright"},
+        {"wait": 1.5},
+        {"switch": "lower_basket", "to": "inserted"},
+        {"wait": 3}
+      ]
+    },
+    {
+      "title": "Detergent lid opens only by its latch pin",
+      "text": "Try to slide the detergent lid on the inner door open: it is held shut. Press the latch pin and the lid slides open by itself; push it shut and it clicks back under the latch, so a second try fails again. Meanwhile the one-minute cancel from the first step ends, and the machine is ready for a new program.",
+      "manual": "p. 24, section 12.4",
+      "target": {"control": "detergent_lid"},
+      "done": {"detergent_lid_position": "open"},
+      "do": [
+        {"switch": "detergent_lid", "to": "open"},
+        {"wait": 2},
+        {"press": "detergent_release"},
+        {"wait": 3},
+        {"switch": "detergent_lid", "to": "closed"},
+        {"wait": 2},
+        {"switch": "detergent_lid", "to": "open"},
+        {"wait": 2.5}
+      ]
+    },
+    {
+      "title": "Start: spray arms turn once the door shuts",
+      "text": "Choose Quick and press Start with the door still open: the program enters its wash and releases the detergent lid, then pauses at once because the door is open. Close the door and it runs on: the program turns both spray arms (hidden inside the closed tub) and shows the 29 minutes left on the display and on the floor.",
+      "manual": "pp. 15-16, section 6; p. 27, section 14.5; p. 13, spray arms",
+      "target": {"touch": "start_input"},
+      "done": {"operating_state": "running", "spray_motion": "rotating"},
+      "do": [
+        {"look": {"part": "main_display"}},
+        {"press": "quick_input"},
+        {"press": "start_input"},
+        {"wait": 1.5},
+        {"switch": "door", "to": "closed"},
+        {"wait": 1},
+        {"look": {"part": "main_display"}},
+        {"wait": 3}
+      ]
+    },
+    {
+      "title": "Opening the door pauses the program",
+      "text": "Open the door a little during the program: it pauses at once, the spray arms stop and the time on the floor goes out. Close the door and the program carries on from where it stopped.",
+      "manual": "p. 27, sections 14.6-14.8",
+      "target": {"control": "door"},
+      "done": {"operating_state": "interrupted", "spray_motion": "stopped"},
+      "do": [
+        {"switch": "door", "to": "ajar"},
+        {"wait": 2.5},
+        {"switch": "door", "to": "closed"},
+        {"wait": 1},
+        {"look": {"part": "main_display"}},
+        {"wait": 2}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "title": "Safety arm, speeds and disassembly",
+  "steps": [
+    {
+      "title": "The raised arm holds cover and bowl",
+      "text": "Try to lift off the cover, then the collector bowl: neither moves, and the page explains each lock. The safety locking arm is up in the cover's side notches and clamps the cover, and through it the bowl underneath.",
+      "manual": "p. 7, Assembly steps 5-6",
+      "target": {"accessory": "cover_body"},
+      "do": [
+        {"take": "cover_body"},
+        {"take": "collector_body"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Start on QUIET",
+      "text": "Turn the speed dial from OFF to QUIET. The motor spins up for about a second, then holds the low QUIET speed; the filter basket, clipped onto the motor's drive coupling, turns with it and a quiet hum starts.",
+      "manual": "p. 8, Functions steps 3-4",
+      "target": {"control": "speed_dial"},
+      "done": {"motor_state": "quiet_running"},
+      "do": [
+        {"switch": "speed_dial", "to": "quiet"}
+      ]
+    },
+    {
+      "title": "Lower the arm while it runs",
+      "text": "Swing the safety locking arm down while the motor runs. The safety interlock cuts the drive at once, although the dial still says QUIET, and the motor reports stopped about a second later. The arm no longer clamps the cover and bowl.",
+      "manual": "p. 11, Juicer will not work when switched ON",
+      "target": {"control": "safety_arm"},
+      "done": {"arm_position": "unlocked", "motor_state": "stopped"},
+      "do": [
+        {"switch": "safety_arm", "to": "unlocked"}
+      ]
+    },
+    {
+      "title": "Switch off, lift off the cover",
+      "text": "Turn the dial back to OFF, then lift the cover off; with the arm down nothing holds it. The food pusher comes away with it, because it sits in the cover's feed chute.",
+      "manual": "p. 7, Assembly step 4, fig. 2",
+      "target": {"accessory": "cover_body"},
+      "done": {"juicer_cover_at_cover_seat": "apart"},
+      "do": [
+        {"switch": "speed_dial", "to": "disabled"},
+        {"take": "cover_body"}
+      ]
+    },
+    {
+      "title": "Basket out, then the bowl",
+      "text": "Pull the stainless filter basket up off the drive coupling, then lift the collector bowl off the motor base. The basket clips onto the coupling with its arrows aligned, which is how the motor turns it, and it sits inside the bowl, so it comes out first.",
+      "manual": "p. 7, Assembly steps 2-3, fig. 3; p. 10, Cleaning step 3",
+      "target": {"accessory": "filter_body"},
+      "done": {"filter_basket_at_filter_mount": "apart", "collector_at_collector_seat": "apart"},
+      "do": [
+        {"take": "filter_body"},
+        {"take": "collector_body"}
+      ]
+    },
+    {
+      "title": "No start without the parts",
+      "text": "With the parts off, turn the dial to QUIET: nothing happens, and the page lists what the motor waits for: the arm locked, the cover and the bowl in place. Turn the dial back to OFF before reassembling.",
+      "manual": "p. 11, Juicer will not work when switched ON",
+      "target": {"control": "speed_dial"},
+      "do": [
+        {"switch": "speed_dial", "to": "quiet"},
+        {"wait": 1.5},
+        {"switch": "speed_dial", "to": "disabled"}
+      ]
+    },
+    {
+      "title": "Rebuild in reverse, lock the arm",
+      "text": "Put the bowl back, clip the basket onto the coupling, set the cover with its pusher on top and raise the arm into the cover's notches: the arm clamps cover and bowl again. The motor stays off, and the log's “Nothing happened” notes say why: the program starts it on reassembly only if the dial is already on.",
+      "manual": "p. 7, Assembly steps 2-6",
+      "target": {"accessory": "collector_body"},
+      "done": {"collector_at_collector_seat": "joined", "filter_basket_at_filter_mount": "joined", "juicer_cover_at_cover_seat": "joined", "arm_position": "locked"},
+      "do": [
+        {"put": "collector_body"},
+        {"put": "filter_body"},
+        {"put": "cover_body"},
+        {"wait": 1.0},
+        {"switch": "safety_arm", "to": "locked"}
+      ]
+    },
+    {
+      "title": "Run again, up to BOOST",
+      "text": "Turn the dial to QUIET and, once the motor is up to speed, on to BOOST: it passes FAST and settles at the top speed, and the hum changes with it. The manual keeps BOOST for hard produce and leafy greens.",
+      "manual": "p. 8, Functions steps 3-4; p. 9, Speed selector guide",
+      "target": {"control": "speed_dial"},
+      "done": {"motor_state": "boost_running"},
+      "do": [
+        {"switch": "speed_dial", "to": "quiet"},
+        {"wait": 1.5},
+        {"switch": "speed_dial", "to": "boost"}
+      ]
+    }
+  ]
+}

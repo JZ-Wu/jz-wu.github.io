@@ -1,0 +1,86 @@
+{
+  "title": "Touch keys, oven-compartment query, door release",
+  "steps": [
+    {
+      "title": "Touch a power level",
+      "text": "Touch 600 W. The key beeps and the display shows the chosen power, 600, for about a second, then the cooking time, 0:00, ready for the minutes. Seven keys set seven levels from 80 to 900 W.",
+      "manual": "p. 26, Sensor buttons; p. 36, Starting a cooking process",
+      "target": {"touch": "power_600_touch"},
+      "done": {"microwave_power": "power_600_w", "ui": "minutes", "readout": "time"},
+      "do": [
+        {"look": {"part": "operation_display"}},
+        {"press": "power_600_touch", "keepView": true}
+      ]
+    },
+    {
+      "title": "Minutes, OK, seconds, OK",
+      "text": "The time is set in two passes. Touch the up arrow twice for 2:00 and OK to confirm the minutes; the same arrow now adds single seconds, three touches for 2:03, and a second OK confirms the time.",
+      "manual": "p. 36, Starting a cooking process; p. 37, Changing the cooking duration",
+      "target": {"touch": "arrow_up_touch"},
+      "done": {"ui": "ready"},
+      "do": [
+        {"look": {"part": "operation_display"}},
+        {"press": "arrow_up_touch", "keepView": true},
+        {"press": "arrow_up_touch", "keepView": true},
+        {"wait": 0.6},
+        {"press": "ok_touch", "keepView": true},
+        {"press": "arrow_up_touch", "keepView": true},
+        {"press": "arrow_up_touch", "keepView": true},
+        {"press": "arrow_up_touch", "keepView": true},
+        {"wait": 0.6},
+        {"press": "ok_touch", "keepView": true}
+      ]
+    },
+    {
+      "title": "Start is refused: the oven query",
+      "text": "Touch Start. Nothing heats and the display shows “door”, the oven-compartment query. The oven is empty, and the program will not start an empty oven or one whose door has stayed shut for about 20 minutes; it asks you to open the door and check inside.",
+      "manual": "p. 38, Oven compartment query",
+      "target": {"touch": "start_touch"},
+      "done": {"query": "required"},
+      "do": [
+        {"look": {"part": "operation_display"}},
+        {"press": "start_touch", "keepView": true},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "The release opens the door",
+      "text": "Press the door release below the keys. The door swings open on its own to its stop, driven by the program for up to 2 seconds, and opening it clears the query: the display shows the set time, 2:03, again. The glass turntable inside stays still; it turns only while a cooking process runs.",
+      "manual": "p. 36, Starting a cooking process; p. 38, Oven compartment query",
+      "target": {"control": "door_release"},
+      "done": {"door_position": "open", "opening": "rest", "query": "clear"},
+      "do": [
+        {"look": {"accessory": "turntable_body"}},
+        {"press": "door_release", "keepView": true}
+      ]
+    },
+    {
+      "title": "Close the door, clear with Stop/C",
+      "text": "Close the door and touch Stop/C. With no cooking process running, Stop/C clears the time just set and leaves the setting mode; the display returns to the clock, 12:00.",
+      "manual": "p. 26, Sensor buttons; p. 38, Canceling a cooking process",
+      "target": {"touch": "stop_touch"},
+      "done": {"door_position": "closed", "ui": "standby", "chosen": "unset"},
+      "do": [
+        {"switch": "door", "to": "closed"},
+        {"wait": 1.0},
+        {"look": {"part": "operation_display"}},
+        {"press": "stop_touch", "keepView": true}
+      ]
+    },
+    {
+      "title": "Reheat drinks: count the cups",
+      "text": "Touch Drinks: the program switches to drink reheating at a fixed 900 W and the display shows the number of cups, 1. Touch Drinks again, or the up arrow, to add cups up to 6; the heating time follows from the count, one minute per cup.",
+      "manual": "p. 27, Sensor buttons; p. 39, Reheat drinks",
+      "target": {"touch": "drinks_touch"},
+      "done": {"selected_program": "reheat_drinks", "ui": "cups"},
+      "do": [
+        {"look": {"part": "operation_display"}},
+        {"press": "drinks_touch", "keepView": true},
+        {"wait": 0.5},
+        {"press": "drinks_touch", "keepView": true},
+        {"wait": 0.5},
+        {"press": "arrow_up_touch", "keepView": true}
+      ]
+    }
+  ]
+}
