@@ -3,106 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ArtiLogic · Interactive asset</title>
+  <title>ArtiLogic Viewer</title>
   <link rel="icon" href="../static/images/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4h24a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4v2h-4v-2H8v2H4v-2a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z' fill='%232f6fb0'/%3E%3Crect x='4' y='8' width='16' height='14' rx='2' fill='%23fff'/%3E%3Ccircle cx='25' cy='19' r='3.5' fill='%23fff'/%3E%3Crect x='22' y='8' width='6' height='4' fill='%23ffc53d'/%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../static/images/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="viewer.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/"
-      }
-    }
-  </script>
+  <style>
+    :root { --bg: #ffffff; --fg: #1d1d1f; --muted: #5f6368; --link: #1a5fb4; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #16171a; --fg: #ececec; --muted: #a0a4ab; --link: #8ab4f8; } }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 520px; padding: 24px 16px; text-align: center; }
+    h1 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    a { color: var(--link); }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../">ArtiLogic</a>
-    <span class="sep">/</span>
-    <select id="asset-picker" aria-label="Choose an asset"></select>
-    <span class="hint" id="hint">Drag to orbit · scroll to zoom · click a part to operate it · Shift-click keeps a button pressed</span>
-  </header>
-
-  <main class="layout">
-    <section class="stage">
-      <canvas id="canvas"></canvas>
-      <div class="tooltip" id="tooltip" hidden></div>
-      <div class="popup" id="popup" hidden></div>
-      <div class="outputs" id="outputs" hidden>
-        <button class="out-head" id="out-head" type="button" aria-label="Show or hide the displays and lights"><span id="out-title">Displays &amp; lights</span><span class="out-caret">▾</span></button>
-        <div class="out-body" id="out-body"></div>
-      </div>
-      <div class="toast-stack" id="toasts"></div>
-      <div class="loading" id="loading">Loading asset…</div>
-      <div class="stage-bar">
-        <button id="btn-reset" type="button">Reset device</button>
-        <button id="btn-view" type="button">Reset view</button>
-        <label class="speed"><span class="speed-word">Time</span>
-          <select id="speed" aria-label="Time speed">
-            <option value="1">1×</option>
-            <option value="5">5×</option>
-            <option value="30">30×</option>
-          </select>
-        </label>
-        <span class="clock" id="sim-clock">t = 0.0 s</span>
-      </div>
-    </section>
-
-    <aside class="panel" id="panel">
-      <div class="card intro">
-        <div class="kicker" id="asset-type"></div>
-        <h1 id="asset-name">—</h1>
-        <p id="asset-blurb"></p>
-        <p class="touch-hint">Drag to orbit · pinch to zoom · tap a part to operate it.</p>
-      </div>
-
-      <div class="card tour" id="tour-card" hidden>
-        <div class="card-head">
-          <h2>Guided tour</h2>
-          <span class="step-count" id="tour-count"></span>
-          <button type="button" id="tour-play" class="play">Play tour</button>
-        </div>
-        <h3 id="tour-title"></h3>
-        <p id="tour-text"></p>
-        <div class="tour-meta" id="tour-manual"></div>
-        <div class="tour-actions">
-          <button type="button" id="tour-show">Where is it?</button>
-          <span class="tour-status" id="tour-status"></span>
-          <button type="button" id="tour-prev" class="ghost">Back</button>
-          <button type="button" id="tour-next">Next</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h2>What happened, and why</h2><span class="muted">latest first</span></div>
-        <ol class="log" id="log"></ol>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h2>Controls</h2><span class="muted">also clickable in 3D</span></div>
-        <div class="controls" id="controls"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h2>Device state</h2><span class="muted">from the control program</span></div>
-        <div class="state" id="state"></div>
-        <div class="chips" id="timers"></div>
-      </div>
-
-      <details class="card world" id="world" hidden>
-        <summary><span class="card-head"><h2>Simulator settings</h2><span class="muted">not device operations</span></span></summary>
-        <p class="world-note">What this simulation does not model (mains power, water, food, time of day) enters the program as fixed settings. They are not part of operating the device.</p>
-        <div class="env" id="env"></div>
-      </details>
-    </aside>
+  <main>
+    <h1>Interactive viewer</h1>
+    <p>The interactive viewer is temporarily offline.</p>
+    <p><a href="../">Back to the ArtiLogic project page</a></p>
   </main>
-
-  <div class="fatal" id="fatal" hidden></div>
-  <script type="module" src="viewer.js"></script>
 </body>
 </html>
