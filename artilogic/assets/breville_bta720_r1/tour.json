@@ -1,0 +1,81 @@
+{
+  "title": "Carriage lever, cycle keys and a long press",
+  "steps": [
+    {
+      "title": "Lower the lever: toasting starts",
+      "text": "Push the carriage lever all the way down: lowering it is what starts a cycle. Both heating elements glow, and the seven shade bars of the middle setting flash and count down a 2-minute cycle; a darker shade would make it longer.",
+      "manual": "p. 6, steps 4-5",
+      "target": {"control": "lift_lever"},
+      "done": {"operating_state": "toasting", "heating_mode": "regular"},
+      "do": [
+        {"switch": "lift_lever", "to": "lowered"},
+        {"wait": 1.0},
+        {"look": {"part": "progress_four"}},
+        {"wait": 2.5}
+      ]
+    },
+    {
+      "title": "A BIT MORE adds 30 seconds",
+      "text": "Press A BIT MORE while the toast is down. Its ring lights white and 30 seconds are added to the time left, while the shade bars stay as they are; a second press would take the 30 seconds off again.",
+      "manual": "p. 6, A BIT MORE button",
+      "target": {"control": "more_button"},
+      "done": {"more_selection": "enabled"},
+      "do": [
+        {"press": "more_button"},
+        {"wait": 2.5}
+      ]
+    },
+    {
+      "title": "Lift and look: toasting goes on",
+      "text": "Raise the lever during the cycle: the carriage comes up so you can check the toast, yet the elements stay on and the bars keep counting, because no rule ends the cycle when the lever rises. Push it back down and the cycle simply continues.",
+      "manual": "p. 7, LIFT & LOOK lever",
+      "target": {"control": "lift_lever"},
+      "done": {"lever_position": "raised", "operating_state": "toasting", "heating_mode": "regular"},
+      "do": [
+        {"switch": "lift_lever", "to": "raised"},
+        {"wait": 1.0},
+        {"look": {"part": "progress_four"}},
+        {"wait": 1.5},
+        {"switch": "lift_lever", "to": "lowered"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "CANCEL: the carriage rises by itself",
+      "text": "Press CANCEL during the cycle. The program ends it at once: the elements switch off, the A BIT MORE choice is cleared and the toaster pushes the lever and carriage back up on its own.",
+      "manual": "p. 6, note after step 4",
+      "target": {"control": "cancel_button"},
+      "done": {"operating_state": "ready", "lever_position": "raised"},
+      "do": [
+        {"press": "cancel_button", "keepView": true},
+        {"wait": 3.0}
+      ]
+    },
+    {
+      "title": "High lift for small items",
+      "text": "With the cycle over, lift the lever past its rest position to the third stop: the carriage rises about half an inch higher so small items can be reached. Then let it back down to the rest position.",
+      "manual": "p. 5, K; p. 7, HIGH LIFT lever",
+      "target": {"control": "lift_lever"},
+      "done": {"lever_position": "high_lift"},
+      "do": [
+        {"switch": "lift_lever", "to": "high_lift"},
+        {"wait": 1.5},
+        {"switch": "lift_lever", "to": "raised"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Hold CANCEL to set the alert volume",
+      "text": "A short press of CANCEL ends a cycle; held for 2 seconds with no cycle running, it opens the alert-volume setting instead, and the A BIT MORE, BAGEL and FROZEN rings light as the choices high, low and mute. Press FROZEN: its ring flashes three times and the end-of-cycle alert is muted.",
+      "manual": "p. 7, toast ready alert",
+      "target": {"control": "cancel_button"},
+      "done": {"alert_volume": "mute"},
+      "do": [
+        {"press": "cancel_button", "hold": 2.5},
+        {"wait": 1.0},
+        {"press": "frozen_button"},
+        {"wait": 3.0}
+      ]
+    }
+  ]
+}

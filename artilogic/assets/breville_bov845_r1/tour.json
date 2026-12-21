@@ -1,0 +1,173 @@
+{
+  "title": "Auto-eject rack, nesting pans, bagel cycle",
+  "steps": [
+    {
+      "title": "Open the door: the rack comes out",
+      "text": "Open the glass door. In the middle position the wire rack is linked to the door by magnets, so it slides halfway out by itself and stops; the upper and lower positions have no such link.",
+      "manual": "p. 7, MAGNETIC AUTO-EJECT RACK",
+      "target": {
+        "control": "oven_door"
+      },
+      "done": {
+        "rack_slide": "extended"
+      },
+      "do": [
+        {
+          "switch": "oven_door",
+          "to": "open"
+        },
+        {
+          "look": {
+            "accessory": "wire_rack_body"
+          }
+        },
+        {
+          "wait": 1.0
+        }
+      ]
+    },
+    {
+      "title": "Nest the pans on the rack",
+      "text": "Put the baking pan on the rack that came out, then set the broiling rack into the pan. Each part rests on the one below it, so the three now move as one stack.",
+      "manual": "p. 9, BROIL step 2; p. 6, OPERATING YOUR BREVILLE OVEN step 5",
+      "target": {
+        "accessory": "baking_pan_body"
+      },
+      "done": {
+        "broiling_rack_at_baking_pan_inset": "joined",
+        "baking_pan_at_wire_rack_surface": "joined"
+      },
+      "do": [
+        {
+          "put": "baking_pan_body"
+        },
+        {
+          "wait": 1.2
+        },
+        {
+          "put": "broiling_rack_body"
+        }
+      ]
+    },
+    {
+      "title": "Close the door: the rack slides back",
+      "text": "Close the door. The rack slides back into the oven and takes the pan and the broiling rack with it.",
+      "manual": "p. 7, MAGNETIC AUTO-EJECT RACK",
+      "target": {
+        "control": "oven_door"
+      },
+      "done": {
+        "rack_slide": "retracted",
+        "door_position": "closed"
+      },
+      "do": [
+        {
+          "switch": "oven_door",
+          "to": "closed"
+        }
+      ]
+    },
+    {
+      "title": "Dial in a bagel",
+      "text": "The three dials turn endlessly in 15° clicks, and the display follows them. Two clicks of FUNCTION reach BAKE (325 °F, 30 minutes, convection symbol); one click back is BAGEL, where TEMPERATURE sets the darkness (4 to 5) and TIME the number of halves (4 to 2).",
+      "manual": "p. 6, steps 3-5; pp. 7-8, BAGEL",
+      "target": {
+        "control": "function_knob"
+      },
+      "done": {
+        "selected_function": "bagel"
+      },
+      "do": [
+        {
+          "switch": "function_knob"
+        },
+        {
+          "switch": "function_knob"
+        },
+        {
+          "wait": 1.0
+        },
+        {
+          "switch": "function_knob",
+          "back": true
+        },
+        {
+          "switch": "temperature_knob"
+        },
+        {
+          "switch": "time_knob",
+          "back": true
+        },
+        {
+          "switch": "time_knob",
+          "back": true
+        }
+      ]
+    },
+    {
+      "title": "START: the bagel cycle runs",
+      "text": "Press START/CANCEL. A beep sounds, the key glows red, the display turns orange and counts down from 5:00. The top elements glow fully and the bottom ones only dimly, because BAGEL toasts the cut side from above.",
+      "manual": "p. 7, steps 6-7; p. 6, ELEMENT IQ",
+      "target": {
+        "control": "start_cancel_button"
+      },
+      "done": {
+        "operating_state": "cooking"
+      },
+      "do": [
+        {
+          "press": "start_cancel_button"
+        },
+        {
+          "wait": 2.0
+        }
+      ]
+    },
+    {
+      "title": "Adjust while toasting, then cancel",
+      "text": "While the cycle runs, TIME changes the countdown instead of the halves: one click adds 10 seconds. Press START/CANCEL again: the elements go dark, the key light goes out and the display turns blue.",
+      "manual": "pp. 7-8, TOAST/BAGEL step 7; p. 7, NOTE",
+      "target": {
+        "control": "time_knob"
+      },
+      "done": {
+        "operating_state": "ready"
+      },
+      "do": [
+        {
+          "switch": "time_knob"
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "press": "start_cancel_button"
+        }
+      ]
+    },
+    {
+      "title": "Open the door and lift the pan off",
+      "text": "Open the door: the rack slides out again with the pan on it, so the food is easy to reach. Lift the pan off; the broiling rack comes with it because it sits in the pan.",
+      "manual": "p. 7, MAGNETIC AUTO-EJECT RACK",
+      "target": {
+        "accessory": "baking_pan_body"
+      },
+      "done": {
+        "rack_slide": "extended",
+        "baking_pan_at_wire_rack_surface": "apart"
+      },
+      "do": [
+        {
+          "switch": "oven_door",
+          "to": "open"
+        },
+        {
+          "wait": 2.0
+        },
+        {
+          "take": "baking_pan_body"
+        }
+      ]
+    }
+  ]
+}

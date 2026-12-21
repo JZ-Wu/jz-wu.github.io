@@ -1,0 +1,98 @@
+{
+  "title": "Wash start, door lock, finish time, pump cap",
+  "steps": [
+    {
+      "title": "Choose a program and start the wash",
+      "text": "Turn the selector from Off to Cotton Normal: the selector is also the on switch, and the display shows the program time, 2:40. Press Start/Pause: its light turns steady, the Wash light comes on, and the motor tumbles the drum behind the closed door, as the log reports.",
+      "manual": "p. 19; p. 21, Starting the cycle",
+      "target": {"control": "program_selector"},
+      "done": {"cycle_state": "running", "drum_motion": "tumbling"},
+      "do": [
+        {"switch": "program_selector", "to": "cotton_normal"},
+        {"wait": 1.0},
+        {"press": "start_pause_button"},
+        {"look": {"part": "wash_status_lamp"}},
+        {"wait": 2.5}
+      ]
+    },
+    {
+      "title": "The door stays locked while it runs",
+      "text": "Pull the door while the drum turns: it does not move. Pressing Start/Pause also engaged the door lock, and the program holds the door shut for as long as the cycle runs.",
+      "manual": "p. 21; p. 31, Washer door cannot be opened",
+      "target": {"control": "door"},
+      "done": {"door_lock": "locked", "door": "closed"},
+      "do": [
+        {"switch": "door", "to": "open"},
+        {"wait": 1.5}
+      ]
+    },
+    {
+      "title": "Cancel with Off, switch on to unlock",
+      "text": "Turn the selector to Off: the cycle is cancelled and the drum stops, yet a pull shows the door still locked, because the lock holds when a cycle is switched off midway. Turn the selector back to Cotton Normal: nothing is running and the drum water is low and cool, so the program releases the lock and the door opens.",
+      "manual": "p. 21, Cancel cycle; p. 31, Washer door cannot be opened",
+      "target": {"control": "program_selector"},
+      "done": {"cycle_state": "setup", "door": "open"},
+      "do": [
+        {"switch": "program_selector", "to": "off_position"},
+        {"wait": 1.0},
+        {"switch": "door", "to": "open"},
+        {"wait": 1.0},
+        {"switch": "program_selector", "to": "cotton_normal"},
+        {"wait": 1.0},
+        {"switch": "door", "to": "open"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "No start with the door open",
+      "text": "Press Start/Pause with the door open: the cycle does not start, the door symbol and the Start/Pause light flash, and a signal sounds. Close the door and the door symbol goes out; the program starts a cycle only with the door shut.",
+      "manual": "p. 31, Cycle does not start; p. 33, Error messages",
+      "target": {"touch": "start_pause_button"},
+      "done": {"error_code": "door_not_closed"},
+      "do": [
+        {"press": "start_pause_button"},
+        {"look": {"part": "door_symbol"}},
+        {"wait": 1.5},
+        {"switch": "door", "to": "closed"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Set a finish time, start later",
+      "text": "Press Finish in twice: the display shows 3 hours, the fewest whole hours that hold the 2:40 program, then 4. Press Start/Pause: the door locks at once, but the drum stays still while the display counts the hours down; washing begins when the time left equals the program time, here 80 minutes later.",
+      "manual": "p. 26, Finish in",
+      "target": {"touch": "finish_in_button"},
+      "done": {"cycle_state": "delay_wait", "door_lock": "locked", "drum_motion": "stopped"},
+      "do": [
+        {"press": "finish_in_button"},
+        {"wait": 0.8},
+        {"press": "finish_in_button"},
+        {"look": {"part": "main_display"}},
+        {"wait": 1.0},
+        {"press": "start_pause_button"},
+        {"wait": 2.0}
+      ]
+    },
+    {
+      "title": "Unclip the cover, unscrew the pump cap",
+      "text": "Switch off at the selector, as the manual asks before servicing the drain pump. Unclip the round service cover at the bottom right and unscrew the drain pump cap, which turns counterclockwise and pulls out; then screw it back in until it locks and clip the cover on again.",
+      "manual": "pp. 28-29, Cleaning the drain pump",
+      "target": {"accessory": "service_cover_body"},
+      "done": {"service_cover_at_service_cover_mount": "apart", "pump_filter_at_pump_filter_port": "apart"},
+      "do": [
+        {"switch": "program_selector", "to": "off_position"},
+        {"wait": 0.5},
+        {"take": "service_cover_body"},
+        {"wait": 0.8},
+        {"take": "pump_filter_body"},
+        {"wait": 1.5},
+        {"put": "pump_filter_body"},
+        {"wait": 0.8},
+        {"switch": "pump_filter_body"},
+        {"wait": 0.8},
+        {"put": "service_cover_body"},
+        {"wait": 1.0}
+      ]
+    }
+  ]
+}

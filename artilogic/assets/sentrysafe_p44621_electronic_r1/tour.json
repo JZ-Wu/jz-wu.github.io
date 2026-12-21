@@ -1,0 +1,117 @@
+{
+  "title": "Keypad code, door bolts, battery drawer",
+  "steps": [
+    {
+      "title": "Locked shut",
+      "text": "Pull the door: four bolts in its edge hold it shut, and the page shows which lock stops it. Only the handle can draw the bolts in, and only right after a valid code.",
+      "manual": "p. 8, Unlocking your safe",
+      "target": {"control": "door"},
+      "do": [
+        {"switch": "door", "to": "open"},
+        {"wait": 0.5}
+      ]
+    },
+    {
+      "title": "A wrong code: three red flashes",
+      "text": "Enter 5-4-3-2-1. Codes have five digits and are checked as soon as the fifth key is pressed; there is no Enter key. This one is wrong: the red light flashes three times with three beeps, and three wrong codes in a row would block the keypad for two minutes.",
+      "manual": "p. 14, Red indicator light blinks three times; p. 8, Delay mode",
+      "target": {"control": "digit_five"},
+      "done": {"red_phase": "lit"},
+      "do": [
+        {"press": "digit_five"},
+        {"press": "digit_four"},
+        {"press": "digit_three"},
+        {"press": "digit_two"},
+        {"press": "digit_one"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Factory code, then the handle",
+      "text": "Enter the factory code 1-2-3-4-5: the green light confirms it and the interior lights switch on. The code only opens a 4-second window; lower the handle within it and the four bolts slide back into the door.",
+      "manual": "p. 9, Factory code; p. 8, Unlocking your safe, steps 2-3",
+      "target": {"control": "digit_one"},
+      "done": {"bolt_position": "retracted"},
+      "do": [
+        {"press": "digit_one"},
+        {"press": "digit_two"},
+        {"press": "digit_three"},
+        {"press": "digit_four"},
+        {"press": "digit_five"},
+        {"wait": 1.0},
+        {"switch": "handle", "to": "lowered"}
+      ]
+    },
+    {
+      "title": "Open the door, lift out the shelf",
+      "text": "With the bolts drawn in, the door swings open. The two interior lights were switched on by the code, not by the door, and go out by themselves after 30 seconds. The shelf only rests on its supports: lift it out and put it back.",
+      "manual": "p. 10, How to operate the light",
+      "target": {"control": "door"},
+      "done": {"door_position": "open", "storage_shelf_at_shelf_support": "apart"},
+      "do": [
+        {"switch": "door", "to": "open"},
+        {"wait": 1.0},
+        {"take": "storage_shelf_body"},
+        {"wait": 1.5},
+        {"put": "storage_shelf_body"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Close and lock, no code needed",
+      "text": "Close the door, then raise the handle to level. The four bolts slide out into the frame and the door is locked again; locking takes no code.",
+      "manual": "p. 8, Locking your safe",
+      "target": {"control": "handle"},
+      "done": {"bolt_position": "extended"},
+      "do": [
+        {"switch": "door", "to": "closed"},
+        {"wait": 0.5},
+        {"switch": "handle", "to": "horizontal"},
+        {"wait": 0.5}
+      ]
+    },
+    {
+      "title": "Pull the battery drawer",
+      "text": "Slide the battery drawer out of the side of the keypad; it carries the four AAA cells and comes out even with the door shut. The keypad is now unpowered, yet pulling the door shows the bolts still hold it: taking the batteries out does not unlock the safe.",
+      "manual": "p. 7, first-use steps 2A and 2C",
+      "target": {"accessory": "battery_drawer_body"},
+      "do": [
+        {"take": "battery_drawer_body"},
+        {"wait": 1.0},
+        {"switch": "door", "to": "open"},
+        {"wait": 0.5}
+      ]
+    },
+    {
+      "title": "Change a cell, push the drawer back",
+      "text": "Each cell comes out of its own slot. Put it back and slide the drawer in: only with the drawer seated and all four cells in place does the keypad have power again.",
+      "manual": "p. 7, step 2B; p. 10",
+      "target": {"accessory": "battery_one_body"},
+      "done": {"supply_state": "present"},
+      "do": [
+        {"take": "battery_one_body"},
+        {"wait": 1.0},
+        {"put": "battery_one_body"},
+        {"wait": 0.5},
+        {"put": "battery_drawer_body"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "The 4-second window closes",
+      "text": "With power back, enter 1-2-3-4-5: the green light comes on again. Now wait: after 4 seconds the window closes by itself and the green light goes out, so lowering the handle does nothing, as the page explains.",
+      "manual": "p. 8, Unlocking your safe, steps 2-3",
+      "target": {"control": "digit_one"},
+      "do": [
+        {"press": "digit_one"},
+        {"press": "digit_two"},
+        {"press": "digit_three"},
+        {"press": "digit_four"},
+        {"press": "digit_five"},
+        {"wait": 4.5},
+        {"switch": "handle", "to": "lowered"},
+        {"wait": 0.5}
+      ]
+    }
+  ]
+}

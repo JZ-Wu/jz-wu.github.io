@@ -1,0 +1,70 @@
+{
+  "title": "Three-move rack removal, door lamps and Bake",
+  "steps": [
+    {
+      "title": "Open the side-hinged door",
+      "text": "Swing the door open on its left-hand hinge: both cavity lamps switch on by themselves. The program keeps the cavity lit for as long as the door is open, so food and racks can be seen while loading.",
+      "manual": "p. 4; p. 12, Oven Light",
+      "target": {"control": "oven_door"},
+      "done": {"door_position": "open", "light_state": "illuminated"},
+      "do": [
+        {"switch": "oven_door", "to": "open"},
+        {"wait": 1.0},
+        {"look": {"part": "left_oven_light"}},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Rack out: forward, tilt, then out",
+      "text": "Take out the middle wire rack: it slides forward to its stop, tilts so the stop clears the side guide, and only then comes straight out. The racks are loose parts that rest on the side guides; the manual fits a rack with the same moves in reverse.",
+      "manual": "pp. 16-17, sections 5.2-5.3",
+      "target": {"accessory": "wire_rack_two_body"},
+      "done": {"wire_rack_two_at_rack_level_four": "apart"},
+      "do": [
+        {"look": {"accessory": "wire_rack_two_body"}},
+        {"take": "wire_rack_two_body", "keepView": true},
+        {"wait": 2.5}
+      ]
+    },
+    {
+      "title": "Put it back: tilted in, then flat",
+      "text": "Put the rack back: it goes in tilted so its stop enters the guide, is laid flat, then pushed all the way in. It is back on level 4, and its seat reports it in place.",
+      "manual": "pp. 16-17, sections 5.2-5.3",
+      "target": {"accessory": "wire_rack_two_body"},
+      "done": {"wire_rack_two_at_rack_level_four": "joined"},
+      "do": [
+        {"put": "wire_rack_two_body", "keepView": true},
+        {"wait": 3.0}
+      ]
+    },
+    {
+      "title": "Oven Light works only with the door shut",
+      "text": "Touch Oven Light with the door open: nothing changes, because the key switches the lamps only while the door is closed. Close the door and the lamps go out; touch Oven Light again and they come back on.",
+      "manual": "p. 12, Oven Light",
+      "target": {"touch": "light_press"},
+      "done": {"door_position": "closed", "manual_light": "illuminated"},
+      "do": [
+        {"press": "light_press"},
+        {"wait": 1.0},
+        {"switch": "oven_door", "to": "closed"},
+        {"wait": 1.0},
+        {"press": "light_press"},
+        {"wait": 1.0}
+      ]
+    },
+    {
+      "title": "Bake at 350 °F with the two knobs",
+      "text": "Turn the mode knob to Bake, then the temperature knob to 350 °F: heating starts at once and the display shows 350 and Preheating. There is no Start key: the two knobs alone start the oven, and Off stops it.",
+      "manual": "p. 18, section 7.2",
+      "target": {"control": "mode_knob"},
+      "done": {"cooking_mode": "bake", "temperature_select": "f_350", "heating_state": "preheating"},
+      "do": [
+        {"switch": "mode_knob", "to": "bake"},
+        {"switch": "temperature_knob", "to": "f_350"},
+        {"wait": 1.0},
+        {"look": {"part": "central_display"}},
+        {"wait": 1.5}
+      ]
+    }
+  ]
+}

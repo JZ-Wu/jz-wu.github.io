@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found</title>
+  <link rel="icon" href="/artilogic/static/images/favicon-32.png" sizes="32x32" type="image/png">
+  <script>
+    // The ArtiLogic project page lives at /artilogic/ (GitHub Pages paths are case-sensitive).
+    // A link that spells the folder another way, such as the earlier /ArtiLogic/, goes to the same place there.
+    (function () {
+      var m = location.pathname.match(/^\/artilogic(\/.*)?$/i);
+      if (m && location.pathname.slice(0, 10) !== "/artilogic") {
+        location.replace("/artilogic" + (m[1] || "/") + location.search + location.hash);
+      }
+    })();
+  </script>
+  <style>
+    body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2026; background: #fff;
+           max-width: 32em; margin: 15vh auto; padding: 0 16px; }
+    a { color: #2f6fb0; }
+  </style>
+</head>
+<body>
+  <h1>Page not found</h1>
+  <p>The ArtiLogic project page is at <a href="/artilogic/">jz-wu.github.io/artilogic</a>.</p>
+</body>
+</html>

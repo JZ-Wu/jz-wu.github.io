@@ -1,0 +1,65 @@
+{
+  "title": "Long touch saves a setting, short touch recalls it",
+  "steps": [
+    {
+      "title": "Dim and warm the light with −",
+      "text": "Brightness is the selected setting at the start, so four touches of − dim the light from level 8 to level 4 of 16. Then touch the color temperature key (its indicator lights and the bar in the middle of the panel switches to color temperature) and touch − three more times: the light steps down from 4000 K to 2700 K and turns warmer.",
+      "manual": "p. 5, Adjusting Brightness; Adjusting Color Temperature",
+      "target": {"touch": "decrease_touch"},
+      "done": {"adjustment_selection": "color_temperature"},
+      "do": [
+        {"press": "decrease_touch"},
+        {"press": "decrease_touch", "keepView": true},
+        {"press": "decrease_touch", "keepView": true},
+        {"press": "decrease_touch", "keepView": true},
+        {"press": "temperature_touch", "keepView": true},
+        {"press": "decrease_touch", "keepView": true},
+        {"press": "decrease_touch", "keepView": true},
+        {"press": "decrease_touch", "keepView": true},
+        {"look": {"part": "illumination_surface"}},
+        {"wait": 1}
+      ]
+    },
+    {
+      "title": "Hold My Favorite for 3 s: saved",
+      "text": "Hold the My Favorite key: after about 3 seconds of unbroken touch the lamp stores the current brightness and color temperature, level 4 at 2700 K. The brightness, color temperature, auto and My Favorite indicators flash three times together to confirm, and the My Favorite indicator then stays lit while the saved setting is in use.",
+      "manual": "p. 6, My Favorite Mode, steps 1-2",
+      "target": {"touch": "favorite_touch"},
+      "done": {"favorite_gesture": "saved"},
+      "do": [
+        {"press": "favorite_touch", "hold": 3.5},
+        {"wait": 3}
+      ]
+    },
+    {
+      "title": "Select brightness, raise it with +",
+      "text": "Touch the brightness key, then + six times: the light steps up from level 4 to level 10 and the marker on the bar moves right. Any manual change also turns the My Favorite indicator off, since the saved setting is no longer the one in use.",
+      "manual": "p. 5, Adjusting Brightness",
+      "target": {"touch": "increase_touch"},
+      "done": {"adjustment_selection": "brightness", "favorite_selected": "cleared"},
+      "do": [
+        {"press": "brightness_touch"},
+        {"press": "increase_touch", "keepView": true},
+        {"press": "increase_touch", "keepView": true},
+        {"press": "increase_touch", "keepView": true},
+        {"press": "increase_touch", "keepView": true},
+        {"press": "increase_touch", "keepView": true},
+        {"press": "increase_touch", "keepView": true},
+        {"look": {"part": "illumination_surface"}},
+        {"wait": 1}
+      ]
+    },
+    {
+      "title": "Tap My Favorite: the saved light returns",
+      "text": "Now touch My Favorite briefly and let go well before 3 seconds: a short touch recalls instead of saving. The light drops back to level 4 at 2700 K and the My Favorite indicator lights again; only the length of the touch tells saving from recalling.",
+      "manual": "p. 6, My Favorite Mode",
+      "target": {"touch": "favorite_touch"},
+      "done": {"favorite_selected": "selected", "favorite_gesture": "idle"},
+      "do": [
+        {"press": "favorite_touch"},
+        {"look": {"part": "illumination_surface"}},
+        {"wait": 1.5}
+      ]
+    }
+  ]
+}

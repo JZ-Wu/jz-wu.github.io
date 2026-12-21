@@ -1,0 +1,884 @@
+{
+ "default": "breville_bke720_r1",
+ "assets": [
+  {
+   "id": "hamiltonbeach_35050_r1",
+   "name": "Air fryer",
+   "type": "Air fryer",
+   "tour": false,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback",
+    "interlock"
+   ],
+   "counts": {
+    "controls": 2,
+    "touch_keys": 5,
+    "rules": 24
+   }
+  },
+  {
+   "id": "instantpot_vortexplus10qt_r1",
+   "name": "Air fryer oven",
+   "type": "Air fryer",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 4,
+    "touch_keys": 14,
+    "rules": 102
+   }
+  },
+  {
+   "id": "breville_bbl620_r1",
+   "name": "Blender",
+   "type": "Blender",
+   "tour": false,
+   "families": [
+    "feedback",
+    "delay",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 9,
+    "touch_keys": 0,
+    "rules": 45
+   }
+  },
+  {
+   "id": "casarte_ll1gbq30cy3progu1_r1",
+   "name": "Wall-hung gas boiler",
+   "type": "Boiler",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 1,
+    "touch_keys": 8,
+    "rules": 96
+   }
+  },
+  {
+   "id": "zojirushi_bbhac10_r1",
+   "name": "Bread maker",
+   "type": "Bread maker",
+   "tour": true,
+   "families": [
+    "sequence",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 12,
+    "touch_keys": 0,
+    "rules": 82
+   }
+  },
+  {
+   "id": "breville_bdc450_r1",
+   "name": "Drip coffee brewer",
+   "type": "Coffee maker",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 6,
+    "touch_keys": 0,
+    "rules": 156
+   }
+  },
+  {
+   "id": "blackdecker_splitbrewcoffeemaker_r1",
+   "name": "Drip coffee maker",
+   "type": "Coffee maker",
+   "tour": true,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 8,
+    "touch_keys": 0,
+    "rules": 50
+   }
+  },
+  {
+   "id": "zojirushi_ec_esc120_r1",
+   "name": "Drip coffee maker with shower head",
+   "type": "Coffee maker",
+   "tour": false,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 8,
+    "touch_keys": 0,
+    "rules": 49
+   }
+  },
+  {
+   "id": "miele_11766750_r1",
+   "name": "Gas cooktop",
+   "type": "Cooktop",
+   "tour": false,
+   "families": [
+    "precondition",
+    "sequence",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 10,
+    "touch_keys": 4,
+    "rules": 118
+   }
+  },
+  {
+   "id": "benq_screenbar_pro_r1",
+   "name": "Monitor light bar",
+   "type": "Desk lamp",
+   "tour": true,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 2,
+    "touch_keys": 8,
+    "rules": 39
+   }
+  },
+  {
+   "id": "siemens_sj65zx00mc_r1",
+   "name": "Dishwasher",
+   "type": "Dishwasher",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 11,
+    "touch_keys": 18,
+    "rules": 81
+   }
+  },
+  {
+   "id": "samsung_dw80cb545012aa_r1",
+   "name": "Dishwasher with three racks",
+   "type": "Dishwasher",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 14,
+    "touch_keys": 15,
+    "rules": 98
+   }
+  },
+  {
+   "id": "casarte_cwc8b17bk_r1",
+   "name": "Drawer dishwasher",
+   "type": "Dishwasher",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 11,
+    "touch_keys": 4,
+    "rules": 90
+   }
+  },
+  {
+   "id": "aqara_smartlocku400_r1",
+   "name": "Smart door lock",
+   "type": "Door lock",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 4,
+    "touch_keys": 13,
+    "rules": 55
+   }
+  },
+  {
+   "id": "samsung_dvg52a5500w_r1",
+   "name": "Gas clothes dryer",
+   "type": "Dryer",
+   "tour": false,
+   "families": [
+    "interlock",
+    "delay",
+    "feedback",
+    "sequence"
+   ],
+   "counts": {
+    "controls": 13,
+    "touch_keys": 0,
+    "rules": 107
+   }
+  },
+  {
+   "id": "miele_12819070_r1",
+   "name": "Heat-pump dryer",
+   "type": "Dryer",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback",
+    "sequence"
+   ],
+   "counts": {
+    "controls": 3,
+    "touch_keys": 9,
+    "rules": 126
+   }
+  },
+  {
+   "id": "hamiltonbeach_25507_r1",
+   "name": "Egg cooker",
+   "type": "Egg cooker",
+   "tour": false,
+   "families": [
+    "feedback",
+    "precondition"
+   ],
+   "counts": {
+    "controls": 1,
+    "touch_keys": 0,
+    "rules": 5
+   }
+  },
+  {
+   "id": "delta_touch2o_9192t_r1",
+   "name": "Touch kitchen faucet",
+   "type": "Faucet",
+   "tour": false,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 4,
+    "touch_keys": 2,
+    "rules": 32
+   }
+  },
+  {
+   "id": "breville_bje830_r2",
+   "name": "Centrifugal juicer",
+   "type": "Juicer",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 2,
+    "touch_keys": 0,
+    "rules": 35
+   }
+  },
+  {
+   "id": "breville_bke720_r1",
+   "name": "Electric kettle",
+   "type": "Kettle",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback",
+    "bidirectional",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 9,
+    "touch_keys": 0,
+    "rules": 33
+   }
+  },
+  {
+   "id": "miele_11845640_r1",
+   "name": "Microwave oven",
+   "type": "Microwave",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 2,
+    "touch_keys": 15,
+    "rules": 55
+   }
+  },
+  {
+   "id": "instant_pot_pro_crisp_8qt_r1",
+   "name": "Pressure cooker and air fryer",
+   "type": "Multicooker",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 23,
+    "touch_keys": 0,
+    "rules": 222
+   }
+  },
+  {
+   "id": "breville_bov845_r1",
+   "name": "Countertop oven",
+   "type": "Oven",
+   "tour": true,
+   "families": [
+    "feedback",
+    "delay",
+    "bidirectional",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 9,
+    "touch_keys": 0,
+    "rules": 151
+   }
+  },
+  {
+   "id": "casarte_c5o60cgu1_r1",
+   "name": "Steam oven",
+   "type": "Oven",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback",
+    "bidirectional",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 3,
+    "touch_keys": 9,
+    "rules": 123
+   }
+  },
+  {
+   "id": "bosch_hbl5455luc_r1",
+   "name": "Wall oven",
+   "type": "Oven",
+   "tour": true,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback",
+    "bidirectional"
+   ],
+   "counts": {
+    "controls": 3,
+    "touch_keys": 5,
+    "rules": 66
+   }
+  },
+  {
+   "id": "hp_color_laserjet_pro_m253_r1",
+   "name": "Color laser printer",
+   "type": "Printer",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 21,
+    "touch_keys": 0,
+    "rules": 223
+   }
+  },
+  {
+   "id": "ge_jbp24_r1",
+   "name": "Electric coil range",
+   "type": "Range",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback",
+    "bidirectional",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 15,
+    "touch_keys": 8,
+    "rules": 218
+   }
+  },
+  {
+   "id": "samsung_nsg6dg8100mtaa_r1",
+   "name": "Gas range",
+   "type": "Range",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback",
+    "bidirectional"
+   ],
+   "counts": {
+    "controls": 16,
+    "touch_keys": 20,
+    "rules": 131
+   }
+  },
+  {
+   "id": "bosch_his8057u_r1",
+   "name": "Induction range",
+   "type": "Range",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback",
+    "bidirectional",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 12,
+    "touch_keys": 5,
+    "rules": 190
+   }
+  },
+  {
+   "id": "bosch_dfs061k54w_r1",
+   "name": "Pull-out range hood",
+   "type": "Range hood",
+   "tour": false,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 1,
+    "touch_keys": 9,
+    "rules": 39
+   }
+  },
+  {
+   "id": "xiaomi_hood_ymv8_r1",
+   "name": "Range hood",
+   "type": "Range hood",
+   "tour": false,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 0,
+    "touch_keys": 4,
+    "rules": 40
+   }
+  },
+  {
+   "id": "miele_12930520_r1",
+   "name": "Refrigerator",
+   "type": "Refrigerator",
+   "tour": false,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback",
+    "interlock"
+   ],
+   "counts": {
+    "controls": 2,
+    "touch_keys": 14,
+    "rules": 79
+   }
+  },
+  {
+   "id": "xiaomi_cooker_cmjs5_r1",
+   "name": "Rice cooker",
+   "type": "Rice cooker",
+   "tour": false,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback",
+    "bidirectional"
+   ],
+   "counts": {
+    "controls": 2,
+    "touch_keys": 4,
+    "rules": 29
+   }
+  },
+  {
+   "id": "zojirushi_ns_zcc10_18_r1",
+   "name": "Rice cooker with inner lid",
+   "type": "Rice cooker",
+   "tour": false,
+   "families": [
+    "sequence",
+    "interlock",
+    "feedback",
+    "delay"
+   ],
+   "counts": {
+    "controls": 11,
+    "touch_keys": 0,
+    "rules": 84
+   }
+  },
+  {
+   "id": "sentrysafe_p44621_electronic_r1",
+   "name": "Electronic safe",
+   "type": "Safe",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback",
+    "bidirectional",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 14,
+    "touch_keys": 0,
+    "rules": 80
+   }
+  },
+  {
+   "id": "robam_zqb480sq232_r1",
+   "name": "Countertop steamer",
+   "type": "Steam oven",
+   "tour": false,
+   "families": [
+    "delay",
+    "feedback",
+    "sequence",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 3,
+    "touch_keys": 6,
+    "rules": 96
+   }
+  },
+  {
+   "id": "casarte_zqd100fc5mbgu1_r1",
+   "name": "Dish disinfection cabinet",
+   "type": "Sterilizing cabinet",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 2,
+    "touch_keys": 6,
+    "rules": 43
+   }
+  },
+  {
+   "id": "bosch_hsn244050w_r1",
+   "name": "Dish sterilizer",
+   "type": "Sterilizing cabinet",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 2,
+    "touch_keys": 7,
+    "rules": 73
+   }
+  },
+  {
+   "id": "robam_xg858_r1",
+   "name": "Two-door disinfection cabinet",
+   "type": "Sterilizing cabinet",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback",
+    "sequence"
+   ],
+   "counts": {
+    "controls": 6,
+    "touch_keys": 6,
+    "rules": 83
+   }
+  },
+  {
+   "id": "breville_bta735_r1",
+   "name": "Toaster with brownness dial",
+   "type": "Toaster",
+   "tour": false,
+   "families": [
+    "sequence",
+    "delay",
+    "feedback",
+    "bidirectional"
+   ],
+   "counts": {
+    "controls": 6,
+    "touch_keys": 0,
+    "rules": 41
+   }
+  },
+  {
+   "id": "breville_bta720_r1",
+   "name": "Two-slot toaster",
+   "type": "Toaster",
+   "tour": true,
+   "families": [
+    "precondition",
+    "delay",
+    "feedback",
+    "bidirectional"
+   ],
+   "counts": {
+    "controls": 6,
+    "touch_keys": 0,
+    "rules": 55
+   }
+  },
+  {
+   "id": "roborock_h50pro126_r1",
+   "name": "Cordless vacuum",
+   "type": "Vacuum",
+   "tour": true,
+   "families": [
+    "interlock",
+    "charge",
+    "feedback",
+    "cross_object",
+    "delay"
+   ],
+   "counts": {
+    "controls": 10,
+    "touch_keys": 0,
+    "rules": 47
+   }
+  },
+  {
+   "id": "siemens_wg54c5c80w_r1",
+   "name": "Front-load washer",
+   "type": "Washing machine",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 3,
+    "touch_keys": 30,
+    "rules": 178
+   }
+  },
+  {
+   "id": "washer_bosch_wat28400uc_r1",
+   "name": "Front-load washer with program ring",
+   "type": "Washing machine",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 6,
+    "touch_keys": 7,
+    "rules": 173
+   }
+  },
+  {
+   "id": "casarte_czb12lws12qttlbu1_r1",
+   "name": "Twin-drum washer-dryer",
+   "type": "Washing machine",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback",
+    "bidirectional",
+    "cross_object"
+   ],
+   "counts": {
+    "controls": 8,
+    "touch_keys": 62,
+    "rules": 170
+   }
+  },
+  {
+   "id": "siemens_ws74d8a10w_r1",
+   "name": "Washer with touch screen",
+   "type": "Washing machine",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "sequence",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 3,
+    "touch_keys": 59,
+    "rules": 170
+   }
+  },
+  {
+   "id": "robam_prc1000jh31i1_r1",
+   "name": "Water purifier",
+   "type": "Water purifier",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback"
+   ],
+   "counts": {
+    "controls": 2,
+    "touch_keys": 4,
+    "rules": 50
+   }
+  },
+  {
+   "id": "casarte_jc106s_r1",
+   "name": "Wine cabinet",
+   "type": "Wine cooler",
+   "tour": false,
+   "families": [
+    "delay",
+    "feedback",
+    "precondition"
+   ],
+   "counts": {
+    "controls": 1,
+    "touch_keys": 6,
+    "rules": 42
+   }
+  },
+  {
+   "id": "bosch_kwk36abgac_r1",
+   "name": "Wine cooler with lock",
+   "type": "Wine cooler",
+   "tour": false,
+   "families": [
+    "precondition",
+    "interlock",
+    "delay",
+    "feedback",
+    "bidirectional"
+   ],
+   "counts": {
+    "controls": 4,
+    "touch_keys": 6,
+    "rules": 63
+   }
+  },
+  {
+   "id": "streamlight_portablescenelight_r1",
+   "name": "Portable floodlight",
+   "type": "Work light",
+   "tour": true,
+   "families": [
+    "precondition",
+    "interlock",
+    "feedback",
+    "charge"
+   ],
+   "counts": {
+    "controls": 19,
+    "touch_keys": 0,
+    "rules": 18
+   }
+  }
+ ]
+}
